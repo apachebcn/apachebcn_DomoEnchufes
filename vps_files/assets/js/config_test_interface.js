@@ -25,6 +25,13 @@ function configTestInterfaceCfgRow(model) {
         "</div>";
 }
 
+function configTestInterfaceSection() {
+    var params = new URLSearchParams(window.location.search || '');
+    var section = String(params.get('section') || 'outputs').toLowerCase();
+
+    return (section === 'inputs') ? 'inputs' : 'outputs';
+}
+
 function configTestInterfaceRender() {
     sb('btn_config_test');
 
@@ -43,11 +50,20 @@ function configTestInterfaceRenderPage() {
     }
 
     var model = window.CONFIG_TEST_INTERFACE_MODEL || {};
+    var section = configTestInterfaceSection();
 
     var html = expandTemplateScripts(template)
-        .split('{{INTERFACE_CFG_ROW}}').join(configTestInterfaceCfgRow(model));
+        .split('{{INTERFACE_CFG_ROW}}').join(configTestInterfaceCfgRow(model))
+        .split('{{INTERFACE_SECTION}}').join(' - ' + section.toUpperCase());
 
     renderPageContent(html);
+
+    // Conservar la sección al guardar el formulario (POST)
+    var form = document.querySelector('#page-root form.SL');
+    if (form) {
+        form.action = window.location.pathname + window.location.search;
+    }
+
     configTestInterfaceRefresh();
     hwStartAutoRefresh(configTestInterfaceRefresh);
 }
@@ -95,20 +111,23 @@ function configTestInterfaceRefresh(auto) {
         var html = '';
         var chips165 = model.chips165 || [];
         var chips595 = model.chips595Panel || [];
+        var section = configTestInterfaceSection();
 
         html += hwNote('Placa interface 165/595: ' + stateText +
             ' · Nivel lógico alto: ' + hwVolts(model.logicVolts));
 
-        html += hwSection('SERIALIZER CHIPS 165 · BOTONES (botón a 3,3 V, pull-down a GND)',
-            chips165.length ?
-                hwChipsTables(chips165, 'button', HW_PIN_NAMES_165, '165', model) +
-                hwDipDrawings(chips165, 'button', '165', model) :
-                noPanel);
-
-        html += hwSection('SERIALIZER CHIPS 595 · LEDS (LED a 3,3 V, pull-down a GND)',
-            chips595.length ?
-                hwChipsTables(chips595, 'led', null, '595', model) + hwDipDrawings(chips595, 'led', '595', model) :
-                noPanel);
+        if (section === 'inputs') {
+            html += hwSection('SERIALIZER CHIPS 165 · BOTONES (botón a 3,3 V, pull-down a GND)',
+                chips165.length ?
+                    hwChipsTables(chips165, 'button', HW_PIN_NAMES_165, '165', model) +
+                    hwDipDrawings(chips165, 'button', '165', model) :
+                    noPanel);
+        } else {
+            html += hwSection('SERIALIZER CHIPS 595 · LEDS (LED a 3,3 V, pull-down a GND)',
+                chips595.length ?
+                    hwChipsTables(chips595, 'led', null, '595', model) + hwDipDrawings(chips595, 'led', '595', model) :
+                    noPanel);
+        }
 
         hwSetHtml(box, html);
         hwAutoRefreshSuccess();

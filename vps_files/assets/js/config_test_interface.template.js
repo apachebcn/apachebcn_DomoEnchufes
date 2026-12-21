@@ -9,7 +9,7 @@ window.CONFIG_TEST_INTERFACE_TEMPLATE = "" +
   "<div id='flashContainer'></div>" +
   "<form class='SL' method='POST'>" +
   "<div class='diagram-container'>" +
-  "<div class='diagram-header'><div class='diagram-title'>TEST PLACA INTERFACE<span class='refresh-time' id='hw-updated-at'></span></div></div>" +
+  "<div class='diagram-header'><div class='diagram-title'>TEST PLACA INTERFACE{{INTERFACE_SECTION}}<span class='refresh-time' id='hw-updated-at'></span></div></div>" +
   "{{INTERFACE_CFG_ROW}}" +
   "<div class='hw-note'>CFG_INTERFACE_ENABLE:<br>" +
   "1 = placa interface conectada (botones y LEDs fisicos).<br>" +
