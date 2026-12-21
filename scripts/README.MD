@@ -1,4 +1,4 @@
-# Scripts de DomoEnchufes
+# Scripts del firmware
 
 Scripts de apoyo para compilar, flashear, exportar y publicar el firmware.
 Los scripts de Python y `export_build_files.py` pueden ejecutarse desde cualquier
@@ -64,12 +64,12 @@ python3 scripts/build_and_upload_to_ota_server.py
 
 Pasos:
 
-1. Comprueba que existan `scripts/config/esp32path.txt` y
-   `scripts/config/ota_server.txt`.
+1. Comprueba que existan `scripts/config/esp32path.txt`,
+   `scripts/config/ota_server.txt` y `scripts/config/firmware_name.txt`.
 2. Carga el entorno ESP-IDF y lee la configuración del servidor.
 3. Ejecuta `idf.py fullclean` (controlado por `apply_fullclean = True`) y
    `idf.py build`.
-4. Copia `build/domoenchufes.bin` a `build/Firmware.bin`, comprueba que contiene
+4. Copia `build/<firmware_name>.bin` a `build/Firmware.bin`, comprueba que contiene
    la versión de `VERSION.h` y genera `build/Firmware.version.txt`.
 5. Sube `Firmware.bin` y `Firmware.version.txt` por `rsync` (SSH) a
    `<UPLOAD_REMOTE_OTA_PATH>/<OTA_SERVER_PATH>`.
@@ -116,11 +116,12 @@ bash scripts/export_build_files.py
 Requiere:
 
 - `scripts/config/esp32path.txt` para cargar el entorno ESP-IDF.
+- `scripts/config/firmware_name.txt` con el nombre del firmware.
 - Haber compilado antes (`build/flasher_args.json` y los binarios en `build/`).
 
 Salida:
 
-- `build/export/domoenchufes.bin`
+- `build/export/<firmware_name>.bin`
 - `build/export/bootloader.bin`
 - `build/export/partition-table.bin`
 - `build/export/ota_data_initial.bin`
@@ -176,8 +177,20 @@ desde otra ubicación afectaría a la carpeta padre equivocada.
 | Fichero | Obligatorio en | Descripción |
 |---|---|---|
 | [`config/esp32path.txt`](config/esp32path.txt) | `build_and_flash.py`, `build_and_upload_to_ota_server.py`, `export_build_files.py` | Ruta de ESP-IDF; admite `~`, variables y comodines |
+| [`config/firmware_name.txt`](config/firmware_name.txt) | `build_and_upload_to_ota_server.py`, `export_build_files.py` | Nombre del binario del firmware; debe coincidir con `project(<nombre>)` en `CMakeLists.txt` |
 | [`config/ota_server.txt`](config/ota_server.txt) | `build_and_upload_to_ota_server.py` | Credenciales SSH y ruta remota OTA |
 | [`config/esp32port.txt`](config/esp32port.txt) | No (opcional) | Puerto serie para `build_and_flash.py` |
+
+Para los scripts que localizan el binario, crea `config/firmware_name.txt` a partir
+de [`config/firmware_name.txt.example`](config/firmware_name.txt.example) con el
+nombre del proyecto, por ejemplo:
+
+```text
+domoenchufes
+```
+
+Este nombre se usa para localizar `build/<firmware_name>.bin` y nombrar el
+binario exportado.
 
 Los ficheros reales de `config/` no se versionan (ver `.gitignore`); usa los
 `*.example` como plantilla.

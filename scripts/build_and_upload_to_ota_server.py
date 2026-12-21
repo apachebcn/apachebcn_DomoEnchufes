@@ -22,12 +22,21 @@ SERVER_TXT_FILE = os.path.join(CONFIG_DIR, 'ota_server.txt')
 if SCRIPT_DIR not in sys.path:
     sys.path.insert(0, SCRIPT_DIR)
 
-from esp_idf_env import EXPORT_SCRIPT_NAMES, setup_esp_idf_environment, run_idf_command
+from esp_idf_env import (
+    EXPORT_SCRIPT_NAMES,
+    FIRMWARE_NAME_FILE,
+    get_firmware_name,
+    setup_esp_idf_environment,
+    run_idf_command,
+)
 
 
 def check_required_config_files():
     """Comprueba que existan los ficheros de configuración necesarios."""
-    missing = [path for path in (ESP32PATH_FILE, SERVER_TXT_FILE) if not os.path.isfile(path)]
+    missing = [
+        path for path in (ESP32PATH_FILE, SERVER_TXT_FILE, FIRMWARE_NAME_FILE)
+        if not os.path.isfile(path)
+    ]
     if missing:
         print("\n❌ ERROR: Faltan ficheros de configuración:")
         for path in missing:
@@ -37,6 +46,8 @@ def check_required_config_files():
 
 
 check_required_config_files()
+
+firmware_name = get_firmware_name()
 
 # ─────────────────────────────────────────────────────────────
 # 🎯 CONFIGURACIÓN GENERAL — Variables definidas por el user para el servidor
@@ -110,7 +121,7 @@ if not remote_path:
     sys.exit(1)
 
 # Archivos locales generados por la compilación
-local_pathfile_built_bin = os.path.join(PROJECT_ROOT, 'build', 'domoenchufes.bin')
+local_pathfile_built_bin = os.path.join(PROJECT_ROOT, 'build', f'{firmware_name}.bin')
 target_server_desired_file_bin = 'Firmware.bin'
 target_server_desired_file_version_txt = 'Firmware.version.txt'
 
@@ -320,6 +331,7 @@ RED = "\033[31m"
 RESET = "\033[0m"
 
 print("\n\r🔍 Variables capturadas del proyecto:")
+print(f"{GREEN}FIRMWARE_NAME:{RESET} {firmware_name}")
 print(f"{GREEN}VERSION:{RESET} {version}")
 print(f"{GREEN}OTA_SERVER_URL:{RESET} {ota_url}")
 print(f"{GREEN}OTA_SERVER_PATH:{RESET} {ota_path}")

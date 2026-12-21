@@ -36,6 +36,10 @@ fi
 rm -f "$ENV_EXPORTS_FILE"
 trap - EXIT
 
+# ── Nombre del firmware/config ────────────────────────────────────────────
+FIRMWARE_NAME="$(python3 "$ESP_IDF_ENV_HELPER" --get-firmware-name)"
+echo "📌 Firmware: ${FIRMWARE_NAME}"
+
 # ── Comprobación de que el proyecto está compilado ────────────────────────
 if [ ! -f "$FLASHER_ARGS" ]; then
     echo "❌ No encuentro build/flasher_args.json. Compila primero (idf.py build)." >&2
@@ -55,12 +59,9 @@ echo "📦 Exportando ficheros de build/ → build/export/"
 echo "📄 Ficheros de información (*.txt) → build/export/INFO/"
 
 # ── Copiar ficheros de firmware ───────────────────────────────────────────
-SOURCE_BIN="${BUILD_DIR}/domoenchufes.bin"
+SOURCE_BIN="${BUILD_DIR}/${FIRMWARE_NAME}.bin"
 if [ ! -f "$SOURCE_BIN" ]; then
-    SOURCE_BIN="${BUILD_DIR}/domoenchufes.bin"
-fi
-if [ ! -f "$SOURCE_BIN" ]; then
-    echo "❌ No encuentro el binario del firmware en build/. Busco: domoenchufes.bin y domoenchufes.bin" >&2
+    echo "❌ No encuentro el binario del firmware: ${SOURCE_BIN}" >&2
     exit 1
 fi
 cp "$SOURCE_BIN" "$EXPORT_DIR/$(basename "$SOURCE_BIN")"
@@ -158,9 +159,9 @@ print(f"✅ Generado PARTICIONES.txt con {len(entries)} particiones")
 PY
 
 # ── Generar readme.txt con indicaciones de uso ────────────────────────────
-cat > "$INFO_DIR/readme.txt" <<'EOF'
+cat > "$INFO_DIR/readme.txt" <<EOF
 ============================================================
-  TERMOSTATO DIFERENCIAL SOLAR - Guía rápida de uso
+  ${FIRMWARE_NAME} - Guía rápida de uso
 ============================================================
 
 

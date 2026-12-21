@@ -18,6 +18,7 @@ __pycache__/
 /scripts/config/ota_server.txt
 /scripts/config/esp32path.txt
 /scripts/config/esp32port.txt
+/scripts/config/firmware_name.txt
 
 # vps_files folder
 /vps_files/config/server.txt

@@ -12,6 +12,7 @@ import sys
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 CONFIG_DIR = os.path.join(SCRIPT_DIR, 'config')
 ESP32PATH_FILE = os.path.join(CONFIG_DIR, 'esp32path.txt')
+FIRMWARE_NAME_FILE = os.path.join(CONFIG_DIR, 'firmware_name.txt')
 
 EXPORT_SCRIPT_NAMES = ('export.sh', 'export.fish', 'export.ps1', 'export.bat')
 
@@ -27,6 +28,25 @@ def read_first_config_line(path):
             if line and not line.startswith('#'):
                 return line.strip('"').strip("'")
     return ''
+
+
+def get_firmware_name():
+    """Devuelve el nombre del firmware desde scripts/config/firmware_name.txt."""
+    if not os.path.isfile(FIRMWARE_NAME_FILE):
+        print(f"\n❌ ERROR: No existe {FIRMWARE_NAME_FILE}.\n"
+              "   Crea scripts/config/firmware_name.txt con el nombre del firmware\n"
+              "   (el mismo usado en project(<nombre>) de CMakeLists.txt).\n",
+              file=sys.stderr)
+        sys.exit(1)
+
+    name = read_first_config_line(FIRMWARE_NAME_FILE)
+    if not name:
+        print(f"\n❌ ERROR: {FIRMWARE_NAME_FILE} está vacío.\n"
+              "   Escribe el nombre del firmware, p. ej. domoenchufes.\n",
+              file=sys.stderr)
+        sys.exit(1)
+
+    return name
 
 
 def _is_esp_idf_root(path):
@@ -297,6 +317,9 @@ def write_env_exports(out_path):
 if __name__ == '__main__':
     if len(sys.argv) == 3 and sys.argv[1] == '--write-env-exports':
         write_env_exports(sys.argv[2])
+    elif len(sys.argv) == 2 and sys.argv[1] == '--get-firmware-name':
+        print(get_firmware_name())
     else:
-        print('Uso: esp_idf_env.py --write-env-exports <fichero>', file=sys.stderr)
+        print('Uso: esp_idf_env.py --write-env-exports <fichero> | --get-firmware-name',
+              file=sys.stderr)
         sys.exit(2)
