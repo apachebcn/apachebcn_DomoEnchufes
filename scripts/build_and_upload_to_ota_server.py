@@ -393,7 +393,3 @@ run_rsync(local_pathfile_version_txt, "Firmware.version.txt", remote_upload_dir,
 
 print("\n\r🌐 URL pública del firmware:")
 print(join_path_parts(ota_url, ota_path, ota_filename))
-
-print()
-print("RECUERDA DAR EL AVISO A LA WEBAPP PARA LAS NOTIFICACIONES DE NUEVO FIRMWARE")
-print()
