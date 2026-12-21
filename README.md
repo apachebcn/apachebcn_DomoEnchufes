@@ -16,9 +16,11 @@ Foto de pcb *Principal*:
 ![](Readme_pictures/foto_pcb_main.jpg)
 ![](Readme_pictures/foto_pcb_main_2.jpg)
 
-Foto de pcb *Interfaz*: **(Esta pcb se conecta a la pcb principal con un cable RJ-45)**
+Foto de pcb *Interfaz*:
 
-![](Readme_pictures/foto_pcb_interfaz.jpg)
+![](Readme_pictures/foto_pcb_interfaz.jpg)<br>
+Esta pcb se conecta a la pcb principal con un cable RJ-45<br>
+Los botones los personaliza el propio usuario con las cubiertas desmontables.
 
 # Webserver
 
