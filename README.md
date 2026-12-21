@@ -19,8 +19,8 @@ Foto de pcb *Principal*:
 Foto de pcb *Interfaz*:
 
 ![](Readme_pictures/foto_pcb_interfaz.jpg)<br>
-Esta pcb se conecta a la pcb principal con un cable RJ-45<br>
-Los botones los personaliza el propio usuario con las cubiertas desmontables.
+_Esta pcb se conecta a la pcb principal con un cable RJ-45_<br>
+_Los botones los personaliza el propio usuario con las cubiertas desmontables, con una plantilla disponible en el directorio raiz (plantilla-interfaz-botones.ods)._
 
 # Webserver
 
