@@ -1,0 +1,13 @@
+/* config_info page-specific styles; shared diagram-container lives in base.css */
+.info-list {
+    padding: 10px 16px 16px;
+}
+
+.info-item {
+    padding: 5px 0;
+    font-size: 16px;
+}
+
+.info-label {
+    font-weight: 600;
+}

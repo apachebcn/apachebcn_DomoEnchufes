@@ -1,0 +1,4 @@
+VPS_USER="root"
+VPS_HOST="xxxxx"
+VPS_HOST_PATH="..."
+VPS_PORT="XX"

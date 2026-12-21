@@ -1,0 +1,799 @@
+:root {
+  --bg-dark: #0f172a;
+  --card-bg: #1e293b;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --border-color: #334155;
+  --accent-gold: #f59e0b;
+
+  /* La columna de contenido (navbar + páginas) se ajusta a lo que necesita su
+     contenido: las tarjetas toman el ancho de la tabla que llevan dentro y la
+     columna crece con la más ancha. Entre estos dos límites:
+       - mínimo: para que el menú y los botones no queden apretados.
+       - máximo: para que en monitores enormes no se estire sin sentido.
+     Ojo: .content va con zoom 70%, así que el ancho real en pantalla es ~70%. */
+  --content-min-width: 1100px;
+  --content-max-width: clamp(1100px, 94vw, 2400px);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  padding: 20px;
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.navbar {
+	padding: 0px !important;
+}
+
+label {
+	margin: 0px !important;
+}
+
+H2 {
+  font-size: 20px;
+  padding: 5px;
+  color: white;
+  margin-top: 35px;
+  border-bottom: 1px solid white;
+}
+
+table {
+  display: contents;
+}
+
+.table {
+  color: white;
+}
+
+.tdc {
+  text-align: center;
+}
+
+/* OJO: zoom, background y anchos de .content/#page-root están duplicados inline
+   en el <style> crítico de html_template__header (evita el reflow al cargar).
+   Si cambias estos valores, cambia también allí. */
+.content {
+  flex: 1;
+  zoom:70%;
+}
+
+
+.flash-message {
+  display: none;
+  background: rgba(12, 23, 41, 0.72);
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 5px;
+  font-family: Arial, sans-serif;
+  font-weight: bold;
+}
+
+.flash-message.success {
+  background-color: #4caf50;
+  color: white;
+}
+
+.flash-message.error {
+  background-color: #f44336;
+  color: white;
+}
+
+.display-block {
+  display: block;
+}
+
+.display-none {
+  display: none;
+}
+
+.flash-visible {
+  display: block;
+}
+
+.select-inline {
+  display: inline-block;
+  width: auto;
+}
+
+.dlw-title {
+  font-size: 27px;
+  color: red;
+  font-weight: bold;
+}
+
+.dlw-warn {
+  color: red;
+}
+
+.text80, .text200, .text500 {
+  padding-left: 10px;
+  padding-right: 10px;
+  min-height: 34px;
+  border-radius: 9px;
+  border: 1px solid rgba(108, 218, 255, 0.35);
+  color: #dbf4ff;
+  background: linear-gradient(180deg, rgba(10, 22, 40, 0.94), rgba(8, 16, 30, 0.9));
+  box-shadow: inset 0 0 0 1px rgba(43, 124, 169, 0.2);
+}
+
+.text80 {
+  width: 80px;
+}
+
+.text200 {
+  width: 200px;
+}
+
+.text500 {
+  width: 500px;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 60px;
+  height: 24px;
+  vertical-align: middle;
+  margin-bottom: 0;
+}
+
+td.tdc:has(.switch) {
+  text-align: left;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+form label {
+  margin-bottom: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #888;
+  -webkit-transition: 0.4s;
+  transition: 0.4s;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 16px;
+  width: 26px;
+  left: 4px;
+  bottom: 4px;
+  background-color: white;
+  -webkit-transition: 0.4s;
+  transition: 0.4s;
+}
+
+input:checked + .slider {
+  background-color: limegreen !important;
+}
+input:focus + .slider {
+  box-shadow: 0 0 20px gray !important;
+}
+
+input:checked + .slider-green {
+  background-color: green !important;
+}
+input:focus + .slider-green {
+  box-shadow: 0 0 20px gray !important;
+}
+
+input:checked + .slider-blue {
+  background-color: blue !important;
+}
+input:focus + .slider-blue {
+  box-shadow: 0 0 20px gray !important;
+}
+
+input:checked + .slider-red {
+  background-color: red !important;
+}
+input:focus + .slider-red {
+  box-shadow: 0 0 20px gray !important;
+}
+
+input:checked + .slider-coral {
+  background-color: coral !important;
+}
+input:focus + .slider-coral {
+  box-shadow: 0 0 20px gray !important;
+}
+
+input:checked + .slider:before {
+  -webkit-transform: translateX(26px);
+  -ms-transform: translateX(26px);
+  transform: translateX(26px);
+}
+
+.mg-b5 {
+  margin-bottom: 5px;
+}
+
+.mg-r4 {
+  margin-right: 4px;
+}
+
+.mg-l4 {
+  margin-left: 4px;
+}
+
+.bc-g {
+  background: gray !important;
+}
+
+.bc-dr {
+  background: darkred !important;
+}
+
+
+.tag {
+  display: inline-block;
+  padding: 5px 10px;
+  background: #007bff;
+  color: #fff !important;
+  text-decoration: none;
+  border: none;
+  border-radius: 5px;
+  font-size: 18px;
+}
+
+.btn-action {
+  background: #334155;
+  color: #fff;
+  border: none;
+  padding: 4px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.2s;
+  font-size: 17px;
+  padding: 8px;
+  border: 1px solid rgba(129, 219, 255, 0.42);
+  border-radius: 10px;
+  color: #d9f4ff;
+  background: linear-gradient(180deg, rgba(24, 53, 113, 0.76), rgba(2, 58, 87, 0));
+  box-shadow: 0 6px 18px rgba(21, 103, 174, 0.36);
+
+}
+
+.btn-action:hover {
+  background: darkred;
+}
+
+.btn-action.danger {
+  margin-top: 4px;
+  background: #7f1d1d;
+}
+
+.btn-action.danger:hover {
+  background: #ff00fb;
+}
+
+.btn-action.red {
+  background: linear-gradient(180deg, rgba(139, 0, 0, 0.76), rgba(139, 0, 0, 0));
+  box-shadow: 0 6px 18px rgba(139, 0, 0, 0.36);
+}
+
+.btn-action.red:hover {
+  background: darkred;
+}
+
+.tag-red {
+  background: red !important;
+}
+
+.tag-darkred {
+  background: darkred !important;
+}
+
+.tag-gray {
+  background: gray !important;
+}
+
+.tag-blue {
+  background: blue !important;
+}
+
+.millis {
+  padding: 5px;
+  border: 1px solid gray;
+  margin-top: 15px;
+  border-radius: 5px;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+
+
+#loading {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background: rgba(255, 255, 255, 0.8);
+  z-index: 9999;
+  justify-content: center;
+  align-items: center;
+}
+
+.spinner {
+  border: 8px solid #f3f3f3;
+  border-top: 8px solid #3498db;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  animation: spin 1s linear infinite;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+@keyframes spin {
+  0% {
+	transform: translate(-50%, -50%) rotate(0deg);
+  }
+
+  100% {
+	transform: translate(-50%, -50%) rotate(360deg);
+  }
+
+}
+
+.hhh {
+  display: none;
+}
+
+.nolink {
+  text-decoration: none !important;
+}
+
+.p5 {
+  padding: 5px;
+}
+
+.b {
+  font-weight: bold;
+}
+
+.cb {
+  color: blue;
+}
+
+.cr {
+  color: red;
+}
+
+.cg {
+  color: greenyellow;
+}
+
+.co {
+  color: orange;
+}
+
+.cgg {
+  color: gray;
+}
+
+.cui {
+  cursor: pointer;
+}
+
+.webserver-brand {
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: var(--accent-gold);
+  margin: 0px;
+}
+
+.custom-nav {
+  background-color: #0f172a !important;
+  margin-bottom: 15px;
+  border-radius: 8px;
+}
+
+.custom-nav .nav-link {
+  color: #ffffff !important;
+  font-size: 17px;
+  padding: 6px 12px !important;
+  border-radius: 4px;
+}
+
+.custom-nav .nav-link:hover {
+  background-color: #ef4444;
+}
+
+.custom-nav .pro-badge {
+  color: #ff3b30;
+  font-weight: 700;
+  border: 1px solid #ff3b30;
+  border-radius: 4px;
+  padding: 1px 7px;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  margin-left: 5px;
+}
+
+.custom-nav .pro-badge-item {
+  display: flex;
+  align-items: center;
+}
+
+.custom-nav .dropdown-menu {
+  background-color: #1e293b;
+  border: 1px solid #334155;
+}
+
+.custom-nav .dropdown-item {
+  color: #f8fafc !important;
+  font-size: 16px;
+  padding: 8px 16px;
+}
+
+.custom-nav .dropdown-item:hover {
+  background-color: #334155;
+}
+
+.page-title-mobile {
+  font-size: 27px;
+  font-weight: 700;
+  margin-right: 8px;
+}
+
+.page-title-desktop {
+  margin: -6px 0 25px;
+  padding: 6px 10px;
+  color: #e2e8f0;
+  font-size: 2.125rem;
+  font-weight: bold;
+  letter-spacing: 0.3px;
+}
+
+.diagram-container {
+  background: var(--card-bg);
+  border-radius: 16px;
+  padding: 20px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+  margin: 12px 0 18px;
+  color: var(--text-main);
+}
+
+.diagram-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #ffffff;
+  padding-bottom: 12px;
+}
+
+.diagram-title {
+  font-size: 1.425rem;
+  font-weight: 700;
+  color: #95dbff;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.refresh-time {
+  font-size: 0.55em;
+  font-weight: normal;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.diagram-footer {
+  width: 100%;
+  background: rgba(16, 185, 129, 0.05);
+  border: 1px dashed #10b981;
+  border-radius: 12px;
+  padding: 12px 15px;
+  margin-top: 20px;
+}
+
+.diagram-footer .zone-label {
+  margin-bottom: 4px;
+}
+
+.diagram-footer .stat-row {
+  justify-content: space-between;
+  margin-top: 6px;
+}
+
+.custom-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.975rem;
+  margin: 4px 0;
+}
+
+.custom-table th {
+  color: var(--text-muted);
+  border: 1px solid var(--border-color);
+  padding: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.905rem;
+}
+
+.custom-table td {
+  padding: 8px;
+  border: 1px solid var(--border-color);
+  vertical-align: middle;
+}
+
+.custom-table tbody tr:nth-child(odd) td {
+  background: rgba(255, 255, 255, 0.015);
+}
+
+.custom-table tbody tr:nth-child(even) td {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.custom-table tbody tr:hover td {
+  background: rgba(59, 130, 246, 0.08);
+}
+
+.relay-legend {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.legend-dot.on {
+  background: #10b981;
+}
+
+.legend-dot.off {
+  background: #ef4444;
+}
+
+.legend-dot.forced {
+  background: #f59e0b;
+}
+
+.legend-dot.suspended {
+  background: #94a3b8;
+}
+
+.diagram-container table,
+.diagram-container .table {
+  display: table;
+  border-collapse: collapse;
+  width: auto;
+}
+
+.diagram-container thead th {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+}
+
+.diagram-container thead th:nth-child(1) {
+  z-index: 5;
+}
+
+.diagram-container .table-responsive {
+  overflow-x: auto;
+  position: relative;
+  margin-bottom: 0.5rem;
+}
+
+.diagram-container .table-responsive table {
+  width: auto;
+  max-width: 100%;
+  table-layout: auto;
+  margin: 0;
+}
+
+.diagram-container input[type='text'],
+.diagram-container input[type='password'],
+.diagram-container select,
+.diagram-container textarea {
+  min-height: 34px;
+  border-radius: 9px;
+  border: 1px solid rgba(108, 218, 255, 0.35);
+  color: #dbf4ff;
+  background: linear-gradient(180deg, rgba(10, 22, 40, 0.94), rgba(8, 16, 30, 0.9));
+  box-shadow: inset 0 0 0 1px rgba(43, 124, 169, 0.2);
+  padding-left: 10px;
+}
+
+.diagram-container input[type='text']:focus,
+.diagram-container input[type='password']:focus,
+.diagram-container select:focus,
+.diagram-container textarea:focus {
+  outline: none;
+  border-color: rgba(109, 206, 255, 0.56);
+  box-shadow: 0 0 0 2px rgba(101, 223, 255, 0.24), 0 0 14px rgba(67, 200, 255, 0.22);
+}
+
+input[type="number"] {
+  height: 2.2rem;
+  padding: 4px 8px;
+  font-size: 1.025rem;
+  border-radius: 6px;
+  border: 1px solid var(--border-color, #334155);
+  background-color: var(--card-bg, #1e293b);
+  color: var(--text-main, #f8fafc);
+  color-scheme: dark;
+}
+
+input[type="number"]:focus {
+  outline: none;
+  border-color: rgba(109, 206, 255, 0.56);
+  box-shadow: 0 0 0 2px rgba(101, 223, 255, 0.24), 0 0 14px rgba(67, 200, 255, 0.22);
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  background-color: transparent;
+  opacity: 0.8;
+  cursor: pointer;
+}
+
+.diagram-container button,
+.diagram-container .submit,
+.diagram-container input[type='submit'] {
+  border: 1px solid rgba(129, 219, 255, 0.42);
+  border-radius: 10px;
+  color: #d9f4ff;
+  background: linear-gradient(180deg, rgba(24, 53, 113, 0.76), rgba(2, 58, 87, 0));
+  box-shadow: 0 6px 18px rgba(21, 103, 174, 0.36);
+}
+
+.diagram-container button:hover,
+.diagram-container .submit:hover,
+.diagram-container input[type='submit']:hover {
+  filter: brightness(1.07);
+}
+
+.sec-title-box {
+  margin-top: 26px;
+  margin-bottom: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(109, 204, 255, 0.35);
+  background: rgba(14, 44, 80, 0.45);
+}
+
+.sec-title {
+  font-weight: 700;
+  font-size: 1.075rem;
+  letter-spacing: 0.08em;
+  margin-right: 0.5rem;
+  color: #9fe0ff;
+}
+
+/* Escritorio: la columna se centra y las tarjetas se AJUSTAN A SU CONTENIDO
+   (ancho de la tabla que llevan dentro), de modo que no quedan tarjetas
+   enormes con una tabla diminuta. Si el contenido no cabe, la tabla desplaza
+   dentro de .table-responsive.
+   En móvil (<768px) no aplica: la tarjeta ocupa el ancho disponible. */
+@media (min-width: 768px) {
+  .content {
+    width: fit-content;
+    min-width: min(100%, var(--content-min-width));
+    max-width: var(--content-max-width);
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Todas las tarjetas de la página comparten el ancho de la más ancha: la
+     columna queda coherente aunque una tarjeta tenga una tabla pequeña. */
+  #page-root {
+    width: fit-content;
+    max-width: 100%;
+	min-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* El <form> de las páginas de configuración no debe romper la columna: se
+     estira al ancho de página y sus tarjetas también. */
+  #page-root > .diagram-container,
+  form.SL,
+  form.SL > .diagram-container {
+    width: 100%;
+  }
+
+  /* Tarjetas anidadas (dentro de otro contenedor) se ajustan a su contenido. */
+  .diagram-container {
+    width: fit-content;
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* Móvil: ancho disponible completo; las tablas anchas ya desplazan dentro de
+   .table-responsive (ver base.mobile.css). */
+@media (max-width: 767px) {
+  .content,
+  #page-root,
+  form.SL,
+  .diagram-container {
+    width: 100%;
+  }
+}
+
+
+/* ============================================================================
+   Contenedor de los botones Actualizar / Monitorizar (Home 1 y Home 2).
+   Los estilos visuales de .monitor-btn viven en el CSS de cada página
+   (home1.css y home2.css), igual que antes; aquí solo está la disposición
+   del contenedor compartido.
+   ============================================================================ */
+/* En escritorio van apilados en columna (Actualizar encima de Monitorizar),
+   ocupando el ancho completo; en móvil (<768px) quedan lado a lado al 50%
+   (Actualizar a la izquierda y Monitorizar a la derecha). */
+.monitor-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: stretch;
+}
+
+@media (max-width: 767px) {
+  .monitor-bar {
+    flex-direction: row;
+  }
+
+  .monitor-bar .monitor-btn {
+    flex: 1 1 0;
+    justify-content: center;
+  }
+}
+
+

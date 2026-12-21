@@ -1,0 +1,57 @@
+/* config_network page-specific overrides; shared diagram-container lives in base.css */
+
+.fw-network-box,
+.fw-network-scan-box {
+  border: 1px solid rgba(107, 205, 255, 0.4);
+  border-radius: 12px;
+  background: radial-gradient(circle at 10% 10%, rgba(61, 154, 227, 0.28), rgba(8, 15, 28, 0.96) 62%);
+  color: #d9f2ff;
+  padding: 16px;
+  font-family: "JetBrains Mono", monospace;
+  box-shadow: inset 0 0 0 1px rgba(63, 121, 171, 0.2);
+}
+
+.fw-network-scan-box {
+  font-size: 16px;
+  white-space: pre-wrap;
+  min-height: 86px;
+  margin-top: 8px;
+}
+
+.cr.b {
+  margin: 12px 0 14px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 125, 148, 0.4);
+  background: linear-gradient(180deg, rgba(80, 23, 42, 0.4), rgba(48, 12, 27, 0.38));
+  color: #ffd7e0;
+}
+
+#btn_scan_wifi {
+  border: 1px solid rgba(129, 219, 255, 0.42);
+  border-radius: 10px;
+  color: #d9f4ff;
+  background: linear-gradient(180deg, rgba(39, 128, 189, 0.76), rgba(22, 86, 146, 0.86));
+  box-shadow: 0 6px 18px rgba(21, 103, 174, 0.36);
+}
+
+/* Sección HORA (NTP) */
+.text-italic {
+  font-style: italic;
+}
+
+.text-italic code {
+  background: rgba(108, 218, 255, 0.12);
+  border: 1px solid rgba(108, 218, 255, 0.25);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-family: "JetBrains Mono", monospace;
+  color: #aeeaff;
+}
+
+/* Desplegable de zona horaria */
+.ntp-tz-select {
+  min-width: 240px;
+  width: 100%;
+}
+

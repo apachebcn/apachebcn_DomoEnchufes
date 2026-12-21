@@ -1,0 +1,45 @@
+/**
+ * @author      Pedro Reina Rojas
+ * @email       apachebcn@gmail.com
+ * @date        2025-11-18
+ * @license     MIT License
+ *
+ * @details
+ * Este fichero forma parte del proyecto 'DomoEnchufes' basado en ESP32 con ESP-IDF.
+ * El contenido puede ser modificado y reutilizado libremente bajo los términos de la licencia MIT.
+ */
+#include "CONFIG.h"
+#include "VERSION.h"
+
+
+#if CONFIG_COMPILE_WITH_NETWORK == 1
+
+#include "webserver/webserver.h"
+#include "html_template.h"
+#include "helpers.h"
+
+
+static esp_err_t handle_this_page(httpd_req_t* req)
+{
+    std::map<std::string, std::string> extra_vars;
+    extra_vars["PAGE_CSS_TAG"] = "<link rel='stylesheet' href='" + vpsAssetUrl("/css/hw_status.css") + "'>";
+
+    return Webserver.handleStandardConfigPostPage(
+        req,                        // petición HTTP
+        html_template__config_test_main,      // template_body
+        "Test placa main",                  // title
+        extra_vars                          // extra_vars
+    );
+}
+
+// Se ha de registrar en webserver_register_uri.cpp (GET)
+// Se ha de incluir en webserver_register_uri.h (GET)
+// Se ha de incluir este fichero en CMakeLists.txt (GET)
+httpd_uri_t config_test_main_uri = {
+    .uri = "/config_test_main",
+    .method = HTTP_GET,
+    .handler = handle_this_page,
+    .user_ctx = NULL
+};
+
+#endif  // CONFIG_COMPILE_WITH_NETWORK

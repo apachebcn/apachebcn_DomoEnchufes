@@ -1,0 +1,97 @@
+/* config_buttons page: tabla de parametrización de botones (hereda diagram-container de base.css) */
+
+.cb-legend {
+  margin: 0 0 12px 0;
+  font-size: 14px;
+  color: #cfe9ff;
+}
+
+/* Ajuste global (CFG_BEEP_ON_BUTTON) encima de la tabla */
+.cb-global-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  margin: 0 0 12px;
+  background: rgba(12, 23, 41, 0.72);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+}
+
+.cb-global-label {
+  font-weight: bold;
+  color: #e2e8f0;
+}
+
+.cb-table-wrapper {
+  overflow-x: auto;
+}
+
+.cb-table td,
+.cb-table th {
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+/* Grupo de bits (días de la semana / botones a propagar) */
+.cb-bits {
+  display: flex;
+  gap: 3px;
+  justify-content: center;
+}
+
+.cb-table .cb-bit {
+  min-width: 22px;
+  height: 22px;
+  padding: 0 3px;
+  font-size: 11px;
+  font-weight: bold;
+  line-height: 1;
+  border-radius: 5px;
+  border: 1px solid rgba(129, 219, 255, 0.45);
+  background: rgba(12, 30, 52, 0.85);
+  color: #8fb6d0;
+  cursor: pointer;
+}
+
+.cb-table .cb-bit.cb-bit-on {
+  border-color: rgba(120, 255, 180, 0.75);
+  background: linear-gradient(180deg, rgba(39, 189, 128, 0.9), rgba(18, 118, 82, 0.9));
+  color: #ecfff7;
+  box-shadow: 0 0 8px rgba(60, 220, 160, 0.45);
+}
+
+.cb-time {
+  padding: 3px 6px;
+  border-radius: 6px;
+  border: 1px solid rgba(129, 219, 255, 0.35);
+  background: rgba(8, 20, 34, 0.9);
+  color: #e6f6ff;
+}
+
+/* Celda de temporizador: switch + días + hora apilados */
+.cb-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.cb-stack .cb-time {
+  min-width: 110px;
+}
+
+/* La regla .diagram-container button de base.css pinta un gradiente azul casi
+   transparente; estos botones llevan fondo propio (ver arriba). */
+.cb-table .cb-bit {
+  background: rgba(12, 30, 52, 0.95) !important;
+  border: 1px solid rgba(129, 219, 255, 0.45) !important;
+  box-shadow: none !important;
+}
+
+.cb-table .cb-bit.cb-bit-on {
+  background: linear-gradient(180deg, rgba(39, 189, 128, 0.95), rgba(18, 118, 82, 0.95)) !important;
+  border-color: rgba(120, 255, 180, 0.85) !important;
+  color: #ecfff7 !important;
+  box-shadow: 0 0 8px rgba(60, 220, 160, 0.5) !important;
+}

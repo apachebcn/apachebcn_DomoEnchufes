@@ -1,0 +1,5 @@
+/* config_firmware uses shared diagram-container rules from base.css */
+.fw-muted {
+  color: gray;
+}
+

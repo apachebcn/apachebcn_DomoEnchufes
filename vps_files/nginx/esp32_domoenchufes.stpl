@@ -1,0 +1,90 @@
+#=========================================================================#
+# Proxy template: domoenchufes.pedroreinarojas.com (HTTPS)                 #
+# Sirve /assets/ y /ota/ desde disco con revalidacion obligatoria.        #
+#=========================================================================#
+
+server {
+	listen      %ip%:%proxy_ssl_port% ssl;
+	server_name %domain_idn% %alias_idn%;
+	error_log   /var/log/%web_system%/domains/%domain%.error.log error;
+
+	ssl_certificate     %ssl_pem%;
+	ssl_certificate_key %ssl_key%;
+	#Commented out ssl_stapling directives due to Lets Encrypt ending OCSP support in 2025
+	#ssl_stapling        on;
+	#ssl_stapling_verify on;
+
+	# TLS 1.3 0-RTT anti-replay
+	if ($anti_replay = 307) { return 307 https://$host$request_uri; }
+	if ($anti_replay = 425) { return 425; }
+
+	include %home%/%user%/conf/web/%domain%/nginx.hsts.conf*;
+
+	location ~ /\.(?!well-known\/|file) {
+		deny all;
+		return 404;
+	}
+
+	# Compatibilidad con firmwares antiguos: los css/js estaban sueltos en
+	# /assets/ (p.ej. /assets/base.css) y ahora viven en /assets/css/ y
+	# /assets/js/. Se redirigen conservando el ?v=<version>.
+	# OJO: el location de /assets/ NO puede llevar "^~", porque eso anularia
+	# estas regex (va como prefijo normal y las regex tienen prioridad).
+	location ~ ^/assets/(?<legacy_css>[^/]+\.css)$ {
+		access_log off;
+		return 301 /assets/css/$legacy_css$is_args$args;
+	}
+
+	location ~ ^/assets/(?<legacy_js>[^/]+\.js)$ {
+		access_log off;
+		return 301 /assets/js/$legacy_js$is_args$args;
+	}
+
+	# Assets del webserver ESP32 (css/js servidos desde el VPS).
+	# no-cache => revalidacion obligatoria con ETag/Last-Modified (304).
+	# NUNCA usar "expires max" aqui.
+	location /assets/ {
+		root        %sdocroot%;
+		access_log  off;
+		try_files   $uri @fallback;
+		open_file_cache off;
+		add_header  Cache-Control "no-cache, must-revalidate" always;
+	}
+
+	# Firmware OTA: nunca cachear
+	location ^~ /ota/ {
+		root        %sdocroot%;
+		access_log  off;
+		try_files   $uri @fallback;
+		open_file_cache off;
+		add_header  Cache-Control "no-store, no-cache, must-revalidate" always;
+	}
+
+	location @fallback {
+		proxy_ssl_server_name on;
+		proxy_ssl_name $host;
+		proxy_pass https://%ip%:%web_ssl_port%;
+	}
+
+	location /error/ {
+		alias %home%/%user%/web/%domain%/document_errors/;
+	}
+
+	location / {
+		proxy_ssl_server_name on;
+		proxy_ssl_name $host;
+		proxy_pass https://%ip%:%web_ssl_port%;
+
+		location ~* ^.+\.(%proxy_extentions%)$ {
+			try_files   $uri @fallback;
+			open_file_cache off;
+			root        %sdocroot%;
+			access_log  off;
+			add_header  Cache-Control "no-cache, must-revalidate" always;
+		}
+	}
+
+	proxy_hide_header Upgrade;
+
+	include %home%/%user%/conf/web/%domain%/nginx.ssl.conf_*;
+}

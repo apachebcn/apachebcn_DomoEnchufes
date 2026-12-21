@@ -1,0 +1,222 @@
+#ESTA ES UNA TABLA PARA PUBLICAR POR WEB, QUE CORRESPONDE A LAS VARIABLES DEL SISTEMA
+
+<style>
+table td {
+	border:1px solid gray;
+}
+</style>
+
+<p>
+  <b>Leyenda:</b>
+  <span style="color:#268bd2">(NET)</span> = solo se compila con <code>CONFIG_COMPILE_WITH_NETWORK=1</code>
+</p>
+<p>Nota: <code>max=-1</code> (CFG_ID) = sin límite superior; <code>max=0</code> en variables STRING = longitud sin límite.</p>
+
+<H2>General</H2>
+<table class="table table-sm table-striped">
+<tr>
+  <th>ID</th>
+  <th>Variable</th>
+  <th>Tipo</th>
+  <th>Valor por defecto</th>
+  <th>Valor mínimo</th>
+  <th>Valor máximo</th>
+</tr>
+<tr><td>50</td><td>CFG_ID</td><td>CONFIG_VALUE_TYPE_INTEGER</td><td>0</td><td>0</td><td>-1</td></tr>
+<tr><td>51</td><td>CFG_DATE</td><td>CONFIG_VALUE_TYPE_STRING</td><td></td><td>0</td><td>0</td></tr>
+<tr><td>60</td><td>CONFIG CFG_INTERFACE_ENABLE</td><td>CONFIG_VALUE_TYPE_BOOLEAN</td><td>1</td><td>0</td><td>1</td></tr>
+</table>
+
+<H2>Network</H2>
+<table class="table table-sm table-striped">
+<tr>
+  <th>ID</th>
+  <th>Variable</th>
+  <th>Tipo</th>
+  <th>Valor por defecto</th>
+  <th>Valor mínimo</th>
+  <th>Valor máximo</th>
+</tr>
+<tr><td>100</td><td>CFG_NETWORK_WIFI_ENABLE <span style="color:#268bd2">(NET)</span></td><td>CONFIG_VALUE_TYPE_BOOLEAN</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>110</td><td>CFG_NETWORK_WIFI_SSID <span style="color:#268bd2">(NET)</span></td><td>CONFIG_VALUE_TYPE_STRING</td><td></td><td>0</td><td>50</td></tr>
+<tr><td>120</td><td>CFG_NETWORK_WIFI_PASSWORD <span style="color:#268bd2">(NET)</span></td><td>CONFIG_VALUE_TYPE_STRING</td><td></td><td>0</td><td>50</td></tr>
+<tr><td>130</td><td>CFG_NETWORK_HOSTNAME <span style="color:#268bd2">(NET)</span></td><td>CONFIG_VALUE_TYPE_STRING</td><td>domoenchufes</td><td>0</td><td>0</td></tr>
+<tr><td>140</td><td>CFG_NETWORK_DINAMIC_ENABLE <span style="color:#268bd2">(NET)</span></td><td>CONFIG_VALUE_TYPE_BOOLEAN</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>150</td><td>CFG_NETWORK_DINAMIC_IP <span style="color:#268bd2">(NET)</span></td><td>CONFIG_VALUE_TYPE_STRING</td><td>192.168.1.115</td><td>0</td><td>15</td></tr>
+<tr><td>160</td><td>CFG_NETWORK_DINAMIC_MASK <span style="color:#268bd2">(NET)</span></td><td>CONFIG_VALUE_TYPE_STRING</td><td>255.255.255.0</td><td>0</td><td>15</td></tr>
+<tr><td>170</td><td>CFG_NETWORK_DINAMIC_GATEWAY <span style="color:#268bd2">(NET)</span></td><td>CONFIG_VALUE_TYPE_STRING</td><td>192.168.1.1</td><td>0</td><td>15</td></tr>
+<tr><td>180</td><td>CFG_NETWORK_DINAMIC_DNS <span style="color:#268bd2">(NET)</span></td><td>CONFIG_VALUE_TYPE_STRING</td><td>8.8.8.8</td><td>0</td><td>15</td></tr>
+<tr><td>181</td><td>CFG_NTP_ENABLE <span style="color:#268bd2">(NET)</span></td><td>CONFIG_VALUE_TYPE_BOOLEAN</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>182</td><td>CFG_NTP_SERVER <span style="color:#268bd2">(NET)</span></td><td>CONFIG_VALUE_TYPE_STRING</td><td>pool.ntp.org</td><td>0</td><td>50</td></tr>
+<tr><td>183</td><td>CFG_NTP_TZ_PRESET <span style="color:#268bd2">(NET)</span></td><td>CONFIG_VALUE_TYPE_INTEGER</td><td>0</td><td>0</td><td>108</td></tr>
+<tr><td>184</td><td>CFG_VPS_SERVER_ASSETS <span style="color:#268bd2">(NET)</span></td><td>CONFIG_VALUE_TYPE_STRING</td><td>http://domoenchufes.pedroreinarojas.com/assets</td><td>0</td><td>255</td></tr>
+<tr><td>185</td><td>CFG_OTA_URL <span style="color:#268bd2">(NET)</span></td><td>CONFIG_VALUE_TYPE_STRING</td><td>http://domoenchufes.pedroreinarojas.com</td><td>0</td><td>255</td></tr>
+<tr><td>190</td><td>CFG_NETWORK_APIKEY <span style="color:#268bd2">(NET)</span></td><td>CONFIG_VALUE_TYPE_STRING</td><td>APIKEY1234567890</td><td>0</td><td>32</td></tr>
+</table>
+
+<H2>Webserver</H2>
+<table class="table table-sm table-striped">
+<tr>
+  <th>ID</th>
+  <th>Variable</th>
+  <th>Tipo</th>
+  <th>Valor por defecto</th>
+  <th>Valor mínimo</th>
+  <th>Valor máximo</th>
+</tr>
+<tr><td>300</td><td>CFG_NETWORK_WEBSERVER_ENABLE <span style="color:#268bd2">(NET)</span></td><td>CONFIG_VALUE_TYPE_BOOLEAN</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>310</td><td>CFG_NETWORK_WEBSERVER_USER <span style="color:#268bd2">(NET)</span></td><td>CONFIG_VALUE_TYPE_STRING</td><td>admin</td><td>0</td><td>20</td></tr>
+<tr><td>320</td><td>CFG_NETWORK_WEBSERVER_PASS <span style="color:#268bd2">(NET)</span></td><td>CONFIG_VALUE_TYPE_STRING</td><td>admin</td><td>0</td><td>20</td></tr>
+</table>
+
+<H2>Buttons</H2>
+<p>
+  <b>Id:</b> <code>1000 + (botón-1)*100 + campo*10</code> &nbsp;·&nbsp;
+  <code>LONG_PRESS_PROPAGATE</code> = 12 bits (uno por botón) &nbsp;·&nbsp;
+  <code>TIMER_*_DAYS</code> = 7 bits (L M X J V S D) &nbsp;·&nbsp;
+  <code>TIMER_*_TIME</code> = hora local <code>HH:MM</code>
+</p>
+<table class="table table-sm table-striped">
+<tr>
+  <th>ID</th>
+  <th>Variable</th>
+  <th>Tipo</th>
+  <th>Valor por defecto</th>
+  <th>Valor mínimo</th>
+  <th>Valor máximo</th>
+</tr>
+<tr><td>1000</td><td>CFG_BUTTON1_ENABLE</td><td>CONFIG_VALUE_TYPE_BOOLEAN</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>1010</td><td>CFG_BUTTON1_NAME</td><td>CONFIG_VALUE_TYPE_STRING</td><td>Button 1</td><td>0</td><td>20</td></tr>
+<tr><td>1020</td><td>CFG_BUTTON1_LONG_PRESS_PROPAGATE</td><td>CONFIG_VALUE_TYPE_STRING</td><td>000000000000</td><td>0</td><td>12</td></tr>
+<tr><td>1030</td><td>CFG_BUTTON1_TIMER_ON_ENABLE</td><td>CONFIG_VALUE_TYPE_BOOLEAN</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>1040</td><td>CFG_BUTTON1_TIMER_ON_DAYS</td><td>CONFIG_VALUE_TYPE_STRING</td><td>1111111</td><td>0</td><td>7</td></tr>
+<tr><td>1050</td><td>CFG_BUTTON1_TIMER_ON_TIME</td><td>CONFIG_VALUE_TYPE_TIME</td><td>00:00</td><td>0</td><td>0</td></tr>
+<tr><td>1060</td><td>CFG_BUTTON1_TIMER_OFF_ENABLE</td><td>CONFIG_VALUE_TYPE_BOOLEAN</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>1070</td><td>CFG_BUTTON1_TIMER_OFF_DAYS</td><td>CONFIG_VALUE_TYPE_STRING</td><td>1111111</td><td>0</td><td>7</td></tr>
+<tr><td>1080</td><td>CFG_BUTTON1_TIMER_OFF_TIME</td><td>CONFIG_VALUE_TYPE_TIME</td><td>00:00</td><td>0</td><td>0</td></tr>
+<tr><td>1100</td><td>CFG_BUTTON2_ENABLE</td><td>CONFIG_VALUE_TYPE_BOOLEAN</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>1110</td><td>CFG_BUTTON2_NAME</td><td>CONFIG_VALUE_TYPE_STRING</td><td>Button 2</td><td>0</td><td>20</td></tr>
+<tr><td>1120</td><td>CFG_BUTTON2_LONG_PRESS_PROPAGATE</td><td>CONFIG_VALUE_TYPE_STRING</td><td>000000000000</td><td>0</td><td>12</td></tr>
+<tr><td>1130</td><td>CFG_BUTTON2_TIMER_ON_ENABLE</td><td>CONFIG_VALUE_TYPE_BOOLEAN</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>1140</td><td>CFG_BUTTON2_TIMER_ON_DAYS</td><td>CONFIG_VALUE_TYPE_STRING</td><td>1111111</td><td>0</td><td>7</td></tr>
+<tr><td>1150</td><td>CFG_BUTTON2_TIMER_ON_TIME</td><td>CONFIG_VALUE_TYPE_TIME</td><td>00:00</td><td>0</td><td>0</td></tr>
+<tr><td>1160</td><td>CFG_BUTTON2_TIMER_OFF_ENABLE</td><td>CONFIG_VALUE_TYPE_BOOLEAN</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>1170</td><td>CFG_BUTTON2_TIMER_OFF_DAYS</td><td>CONFIG_VALUE_TYPE_STRING</td><td>1111111</td><td>0</td><td>7</td></tr>
+<tr><td>1180</td><td>CFG_BUTTON2_TIMER_OFF_TIME</td><td>CONFIG_VALUE_TYPE_TIME</td><td>00:00</td><td>0</td><td>0</td></tr>
+<tr><td>1200</td><td>CFG_BUTTON3_ENABLE</td><td>CONFIG_VALUE_TYPE_BOOLEAN</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>1210</td><td>CFG_BUTTON3_NAME</td><td>CONFIG_VALUE_TYPE_STRING</td><td>Button 3</td><td>0</td><td>20</td></tr>
+<tr><td>1220</td><td>CFG_BUTTON3_LONG_PRESS_PROPAGATE</td><td>CONFIG_VALUE_TYPE_STRING</td><td>000000000000</td><td>0</td><td>12</td></tr>
+<tr><td>1230</td><td>CFG_BUTTON3_TIMER_ON_ENABLE</td><td>CONFIG_VALUE_TYPE_BOOLEAN</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>1240</td><td>CFG_BUTTON3_TIMER_ON_DAYS</td><td>CONFIG_VALUE_TYPE_STRING</td><td>1111111</td><td>0</td><td>7</td></tr>
+<tr><td>1250</td><td>CFG_BUTTON3_TIMER_ON_TIME</td><td>CONFIG_VALUE_TYPE_TIME</td><td>00:00</td><td>0</td><td>0</td></tr>
+<tr><td>1260</td><td>CFG_BUTTON3_TIMER_OFF_ENABLE</td><td>CONFIG_VALUE_TYPE_BOOLEAN</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>1270</td><td>CFG_BUTTON3_TIMER_OFF_DAYS</td><td>CONFIG_VALUE_TYPE_STRING</td><td>1111111</td><td>0</td><td>7</td></tr>
+<tr><td>1280</td><td>CFG_BUTTON3_TIMER_OFF_TIME</td><td>CONFIG_VALUE_TYPE_TIME</td><td>00:00</td><td>0</td><td>0</td></tr>
+<tr><td>1300</td><td>CFG_BUTTON4_ENABLE</td><td>CONFIG_VALUE_TYPE_BOOLEAN</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>1310</td><td>CFG_BUTTON4_NAME</td><td>CONFIG_VALUE_TYPE_STRING</td><td>Button 4</td><td>0</td><td>20</td></tr>
+<tr><td>1320</td><td>CFG_BUTTON4_LONG_PRESS_PROPAGATE</td><td>CONFIG_VALUE_TYPE_STRING</td><td>000000000000</td><td>0</td><td>12</td></tr>
+<tr><td>1330</td><td>CFG_BUTTON4_TIMER_ON_ENABLE</td><td>CONFIG_VALUE_TYPE_BOOLEAN</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>1340</td><td>CFG_BUTTON4_TIMER_ON_DAYS</td><td>CONFIG_VALUE_TYPE_STRING</td><td>1111111</td><td>0</td><td>7</td></tr>
+<tr><td>1350</td><td>CFG_BUTTON4_TIMER_ON_TIME</td><td>CONFIG_VALUE_TYPE_TIME</td><td>00:00</td><td>0</td><td>0</td></tr>
+<tr><td>1360</td><td>CFG_BUTTON4_TIMER_OFF_ENABLE</td><td>CONFIG_VALUE_TYPE_BOOLEAN</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>1370</td><td>CFG_BUTTON4_TIMER_OFF_DAYS</td><td>CONFIG_VALUE_TYPE_STRING</td><td>1111111</td><td>0</td><td>7</td></tr>
+<tr><td>1380</td><td>CFG_BUTTON4_TIMER_OFF_TIME</td><td>CONFIG_VALUE_TYPE_TIME</td><td>00:00</td><td>0</td><td>0</td></tr>
+<tr><td>1400</td><td>CFG_BUTTON5_ENABLE</td><td>CONFIG_VALUE_TYPE_BOOLEAN</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>1410</td><td>CFG_BUTTON5_NAME</td><td>CONFIG_VALUE_TYPE_STRING</td><td>Button 5</td><td>0</td><td>20</td></tr>
+<tr><td>1420</td><td>CFG_BUTTON5_LONG_PRESS_PROPAGATE</td><td>CONFIG_VALUE_TYPE_STRING</td><td>000000000000</td><td>0</td><td>12</td></tr>
+<tr><td>1430</td><td>CFG_BUTTON5_TIMER_ON_ENABLE</td><td>CONFIG_VALUE_TYPE_BOOLEAN</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>1440</td><td>CFG_BUTTON5_TIMER_ON_DAYS</td><td>CONFIG_VALUE_TYPE_STRING</td><td>1111111</td><td>0</td><td>7</td></tr>
+<tr><td>1450</td><td>CFG_BUTTON5_TIMER_ON_TIME</td><td>CONFIG_VALUE_TYPE_TIME</td><td>00:00</td><td>0</td><td>0</td></tr>
+<tr><td>1460</td><td>CFG_BUTTON5_TIMER_OFF_ENABLE</td><td>CONFIG_VALUE_TYPE_BOOLEAN</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>1470</td><td>CFG_BUTTON5_TIMER_OFF_DAYS</td><td>CONFIG_VALUE_TYPE_STRING</td><td>1111111</td><td>0</td><td>7</td></tr>
+<tr><td>1480</td><td>CFG_BUTTON5_TIMER_OFF_TIME</td><td>CONFIG_VALUE_TYPE_TIME</td><td>00:00</td><td>0</td><td>0</td></tr>
+<tr><td>1500</td><td>CFG_BUTTON6_ENABLE</td><td>CONFIG_VALUE_TYPE_BOOLEAN</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>1510</td><td>CFG_BUTTON6_NAME</td><td>CONFIG_VALUE_TYPE_STRING</td><td>Button 6</td><td>0</td><td>20</td></tr>
+<tr><td>1520</td><td>CFG_BUTTON6_LONG_PRESS_PROPAGATE</td><td>CONFIG_VALUE_TYPE_STRING</td><td>000000000000</td><td>0</td><td>12</td></tr>
+<tr><td>1530</td><td>CFG_BUTTON6_TIMER_ON_ENABLE</td><td>CONFIG_VALUE_TYPE_BOOLEAN</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>1540</td><td>CFG_BUTTON6_TIMER_ON_DAYS</td><td>CONFIG_VALUE_TYPE_STRING</td><td>1111111</td><td>0</td><td>7</td></tr>
+<tr><td>1550</td><td>CFG_BUTTON6_TIMER_ON_TIME</td><td>CONFIG_VALUE_TYPE_TIME</td><td>00:00</td><td>0</td><td>0</td></tr>
+<tr><td>1560</td><td>CFG_BUTTON6_TIMER_OFF_ENABLE</td><td>CONFIG_VALUE_TYPE_BOOLEAN</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>1570</td><td>CFG_BUTTON6_TIMER_OFF_DAYS</td><td>CONFIG_VALUE_TYPE_STRING</td><td>1111111</td><td>0</td><td>7</td></tr>
+<tr><td>1580</td><td>CFG_BUTTON6_TIMER_OFF_TIME</td><td>CONFIG_VALUE_TYPE_TIME</td><td>00:00</td><td>0</td><td>0</td></tr>
+<tr><td>1600</td><td>CFG_BUTTON7_ENABLE</td><td>CONFIG_VALUE_TYPE_BOOLEAN</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>1610</td><td>CFG_BUTTON7_NAME</td><td>CONFIG_VALUE_TYPE_STRING</td><td>Button 7</td><td>0</td><td>20</td></tr>
+<tr><td>1620</td><td>CFG_BUTTON7_LONG_PRESS_PROPAGATE</td><td>CONFIG_VALUE_TYPE_STRING</td><td>000000000000</td><td>0</td><td>12</td></tr>
+<tr><td>1630</td><td>CFG_BUTTON7_TIMER_ON_ENABLE</td><td>CONFIG_VALUE_TYPE_BOOLEAN</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>1640</td><td>CFG_BUTTON7_TIMER_ON_DAYS</td><td>CONFIG_VALUE_TYPE_STRING</td><td>1111111</td><td>0</td><td>7</td></tr>
+<tr><td>1650</td><td>CFG_BUTTON7_TIMER_ON_TIME</td><td>CONFIG_VALUE_TYPE_TIME</td><td>00:00</td><td>0</td><td>0</td></tr>
+<tr><td>1660</td><td>CFG_BUTTON7_TIMER_OFF_ENABLE</td><td>CONFIG_VALUE_TYPE_BOOLEAN</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>1670</td><td>CFG_BUTTON7_TIMER_OFF_DAYS</td><td>CONFIG_VALUE_TYPE_STRING</td><td>1111111</td><td>0</td><td>7</td></tr>
+<tr><td>1680</td><td>CFG_BUTTON7_TIMER_OFF_TIME</td><td>CONFIG_VALUE_TYPE_TIME</td><td>00:00</td><td>0</td><td>0</td></tr>
+<tr><td>1700</td><td>CFG_BUTTON8_ENABLE</td><td>CONFIG_VALUE_TYPE_BOOLEAN</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>1710</td><td>CFG_BUTTON8_NAME</td><td>CONFIG_VALUE_TYPE_STRING</td><td>Button 8</td><td>0</td><td>20</td></tr>
+<tr><td>1720</td><td>CFG_BUTTON8_LONG_PRESS_PROPAGATE</td><td>CONFIG_VALUE_TYPE_STRING</td><td>000000000000</td><td>0</td><td>12</td></tr>
+<tr><td>1730</td><td>CFG_BUTTON8_TIMER_ON_ENABLE</td><td>CONFIG_VALUE_TYPE_BOOLEAN</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>1740</td><td>CFG_BUTTON8_TIMER_ON_DAYS</td><td>CONFIG_VALUE_TYPE_STRING</td><td>1111111</td><td>0</td><td>7</td></tr>
+<tr><td>1750</td><td>CFG_BUTTON8_TIMER_ON_TIME</td><td>CONFIG_VALUE_TYPE_TIME</td><td>00:00</td><td>0</td><td>0</td></tr>
+<tr><td>1760</td><td>CFG_BUTTON8_TIMER_OFF_ENABLE</td><td>CONFIG_VALUE_TYPE_BOOLEAN</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>1770</td><td>CFG_BUTTON8_TIMER_OFF_DAYS</td><td>CONFIG_VALUE_TYPE_STRING</td><td>1111111</td><td>0</td><td>7</td></tr>
+<tr><td>1780</td><td>CFG_BUTTON8_TIMER_OFF_TIME</td><td>CONFIG_VALUE_TYPE_TIME</td><td>00:00</td><td>0</td><td>0</td></tr>
+<tr><td>1800</td><td>CFG_BUTTON9_ENABLE</td><td>CONFIG_VALUE_TYPE_BOOLEAN</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>1810</td><td>CFG_BUTTON9_NAME</td><td>CONFIG_VALUE_TYPE_STRING</td><td>Button 9</td><td>0</td><td>20</td></tr>
+<tr><td>1820</td><td>CFG_BUTTON9_LONG_PRESS_PROPAGATE</td><td>CONFIG_VALUE_TYPE_STRING</td><td>000000000000</td><td>0</td><td>12</td></tr>
+<tr><td>1830</td><td>CFG_BUTTON9_TIMER_ON_ENABLE</td><td>CONFIG_VALUE_TYPE_BOOLEAN</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>1840</td><td>CFG_BUTTON9_TIMER_ON_DAYS</td><td>CONFIG_VALUE_TYPE_STRING</td><td>1111111</td><td>0</td><td>7</td></tr>
+<tr><td>1850</td><td>CFG_BUTTON9_TIMER_ON_TIME</td><td>CONFIG_VALUE_TYPE_TIME</td><td>00:00</td><td>0</td><td>0</td></tr>
+<tr><td>1860</td><td>CFG_BUTTON9_TIMER_OFF_ENABLE</td><td>CONFIG_VALUE_TYPE_BOOLEAN</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>1870</td><td>CFG_BUTTON9_TIMER_OFF_DAYS</td><td>CONFIG_VALUE_TYPE_STRING</td><td>1111111</td><td>0</td><td>7</td></tr>
+<tr><td>1880</td><td>CFG_BUTTON9_TIMER_OFF_TIME</td><td>CONFIG_VALUE_TYPE_TIME</td><td>00:00</td><td>0</td><td>0</td></tr>
+<tr><td>1900</td><td>CFG_BUTTON10_ENABLE</td><td>CONFIG_VALUE_TYPE_BOOLEAN</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>1910</td><td>CFG_BUTTON10_NAME</td><td>CONFIG_VALUE_TYPE_STRING</td><td>Button 10</td><td>0</td><td>20</td></tr>
+<tr><td>1920</td><td>CFG_BUTTON10_LONG_PRESS_PROPAGATE</td><td>CONFIG_VALUE_TYPE_STRING</td><td>000000000000</td><td>0</td><td>12</td></tr>
+<tr><td>1930</td><td>CFG_BUTTON10_TIMER_ON_ENABLE</td><td>CONFIG_VALUE_TYPE_BOOLEAN</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>1940</td><td>CFG_BUTTON10_TIMER_ON_DAYS</td><td>CONFIG_VALUE_TYPE_STRING</td><td>1111111</td><td>0</td><td>7</td></tr>
+<tr><td>1950</td><td>CFG_BUTTON10_TIMER_ON_TIME</td><td>CONFIG_VALUE_TYPE_TIME</td><td>00:00</td><td>0</td><td>0</td></tr>
+<tr><td>1960</td><td>CFG_BUTTON10_TIMER_OFF_ENABLE</td><td>CONFIG_VALUE_TYPE_BOOLEAN</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>1970</td><td>CFG_BUTTON10_TIMER_OFF_DAYS</td><td>CONFIG_VALUE_TYPE_STRING</td><td>1111111</td><td>0</td><td>7</td></tr>
+<tr><td>1980</td><td>CFG_BUTTON10_TIMER_OFF_TIME</td><td>CONFIG_VALUE_TYPE_TIME</td><td>00:00</td><td>0</td><td>0</td></tr>
+<tr><td>2000</td><td>CFG_BUTTON11_ENABLE</td><td>CONFIG_VALUE_TYPE_BOOLEAN</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>2010</td><td>CFG_BUTTON11_NAME</td><td>CONFIG_VALUE_TYPE_STRING</td><td>Button 11</td><td>0</td><td>20</td></tr>
+<tr><td>2020</td><td>CFG_BUTTON11_LONG_PRESS_PROPAGATE</td><td>CONFIG_VALUE_TYPE_STRING</td><td>000000000000</td><td>0</td><td>12</td></tr>
+<tr><td>2030</td><td>CFG_BUTTON11_TIMER_ON_ENABLE</td><td>CONFIG_VALUE_TYPE_BOOLEAN</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>2040</td><td>CFG_BUTTON11_TIMER_ON_DAYS</td><td>CONFIG_VALUE_TYPE_STRING</td><td>1111111</td><td>0</td><td>7</td></tr>
+<tr><td>2050</td><td>CFG_BUTTON11_TIMER_ON_TIME</td><td>CONFIG_VALUE_TYPE_TIME</td><td>00:00</td><td>0</td><td>0</td></tr>
+<tr><td>2060</td><td>CFG_BUTTON11_TIMER_OFF_ENABLE</td><td>CONFIG_VALUE_TYPE_BOOLEAN</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>2070</td><td>CFG_BUTTON11_TIMER_OFF_DAYS</td><td>CONFIG_VALUE_TYPE_STRING</td><td>1111111</td><td>0</td><td>7</td></tr>
+<tr><td>2080</td><td>CFG_BUTTON11_TIMER_OFF_TIME</td><td>CONFIG_VALUE_TYPE_TIME</td><td>00:00</td><td>0</td><td>0</td></tr>
+<tr><td>2100</td><td>CFG_BUTTON12_ENABLE</td><td>CONFIG_VALUE_TYPE_BOOLEAN</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>2110</td><td>CFG_BUTTON12_NAME</td><td>CONFIG_VALUE_TYPE_STRING</td><td>Button 12</td><td>0</td><td>20</td></tr>
+<tr><td>2120</td><td>CFG_BUTTON12_LONG_PRESS_PROPAGATE</td><td>CONFIG_VALUE_TYPE_STRING</td><td>000000000000</td><td>0</td><td>12</td></tr>
+<tr><td>2130</td><td>CFG_BUTTON12_TIMER_ON_ENABLE</td><td>CONFIG_VALUE_TYPE_BOOLEAN</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>2140</td><td>CFG_BUTTON12_TIMER_ON_DAYS</td><td>CONFIG_VALUE_TYPE_STRING</td><td>1111111</td><td>0</td><td>7</td></tr>
+<tr><td>2150</td><td>CFG_BUTTON12_TIMER_ON_TIME</td><td>CONFIG_VALUE_TYPE_TIME</td><td>00:00</td><td>0</td><td>0</td></tr>
+<tr><td>2160</td><td>CFG_BUTTON12_TIMER_OFF_ENABLE</td><td>CONFIG_VALUE_TYPE_BOOLEAN</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>2170</td><td>CFG_BUTTON12_TIMER_OFF_DAYS</td><td>CONFIG_VALUE_TYPE_STRING</td><td>1111111</td><td>0</td><td>7</td></tr>
+<tr><td>2180</td><td>CFG_BUTTON12_TIMER_OFF_TIME</td><td>CONFIG_VALUE_TYPE_TIME</td><td>00:00</td><td>0</td><td>0</td></tr>
+</table>
+
+<H2>Debug</H2>
+<table class="table table-sm table-striped">
+<tr>
+  <th>ID</th>
+  <th>Variable</th>
+  <th>Tipo</th>
+  <th>Valor por defecto</th>
+  <th>Valor mínimo</th>
+  <th>Valor máximo</th>
+</tr>
+<tr><td>10000</td><td>CFG_LOG_LEVEL_ESP32</td><td>CONFIG_VALUE_TYPE_INTEGER</td><td>0</td><td>0</td><td>4</td></tr>
+<tr><td>10010</td><td>CFG_LOG_LEVEL_NETWORK <span style="color:#268bd2">(NET)</span></td><td>CONFIG_VALUE_TYPE_INTEGER</td><td>0</td><td>0</td><td>4</td></tr>
+</table>
+
+<H2>OTA</H2>
+<table class="table table-sm table-striped">
+<tr>
+  <th>ID</th>
+  <th>Variable</th>
+  <th>Tipo</th>
+  <th>Valor por defecto</th>
+  <th>Valor mínimo</th>
+  <th>Valor máximo</th>
+</tr>
+</table>

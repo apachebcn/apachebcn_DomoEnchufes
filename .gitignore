@@ -1,0 +1,24 @@
+build/
+sdkconfig
+sdkconfig.defaults
+sdkconfig.old
+.vscode/settings.json
+CONFIG.h
+
+# Python cache files
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+.venv/
+
+# scripts folder
+/scripts/config/ota_server.txt
+/scripts/config/esp32path.txt
+/scripts/config/esp32port.txt
+
+# vps_files folder
+/vps_files/config/server.txt
+/vps_files/config/server_test.txt

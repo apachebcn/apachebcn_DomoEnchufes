@@ -1,0 +1,63 @@
+/* config_debug page-specific overrides; shared diagram-container lives in base.css */
+
+/* Texto pequeño de descripción en cabeceras de log */
+.ld {
+  font-size: 12px;
+  opacity: 0.4;
+}
+
+/* Tablas con ancho automático */
+.table-auto {
+  width: auto;
+}
+
+/* Texto rojo (aviso de logs serie) */
+.text-red {
+  color: red;
+}
+
+/* El switch de nivel "Ninguno" es siempre gris: activado y desactivado.
+   (base.css pinta limegreen cualquier .slider activado, esto lo anula.) */
+input + .slider-gray,
+input:checked + .slider-gray,
+input:focus + .slider-gray {
+  background-color: #888 !important;
+  box-shadow: none !important;
+}
+
+/* Colores de los switches de nivel de log que no están en base.css */
+input:checked + .slider-violet {
+  background-color: blueviolet !important;
+}
+
+input:focus + .slider-violet {
+  box-shadow: 0 0 20px gray !important;
+}
+
+
+/* Widget de pruebas: inhibir relés (CFG_INHIBITE_RELAYS) */
+.dbg-inhibit {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  margin: 8px 0;
+  background: #0f172a;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+}
+
+.dbg-inhibit-label {
+  font-weight: bold;
+  color: #e2e8f0;
+}
+
+.dbg-inhibit .btn-action {
+  margin-left: auto;
+}
+
+.dbg-inhibit-note {
+  color: #cbd5e1;
+  font-size: 0.9em;
+  margin: 0 0 8px;
+}

@@ -1,0 +1,21 @@
+/* config_security uses shared diagram-container rules from base.css */
+
+.diagram-container h1 {
+    font-size: 1.425rem;
+    color: #95dbff;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    margin: 0 0 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #fff;
+}
+
+.api-help {
+    margin: 14px 0 0;
+    color: #cfe9ff;
+    line-height: 1.6;
+}
+
+.api-help code {
+    color: #9be7ff;
+}

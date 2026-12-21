@@ -1,0 +1,86 @@
+@media (max-width: 767px) {
+
+body {
+	padding: 10px; /* Ajusta según el tamaño del header */
+}
+
+.navbar {
+	padding: 0px !important;
+}
+
+
+.custom-nav .nav-item {
+	margin-bottom: 4px;
+}
+
+.custom-nav .dropdown-menu {
+	border: none;
+	background-color: transparent;
+	padding-left: 15px;
+	position: static !important;
+	transform: none !important;
+	float: none;
+}
+
+.custom-nav .dropdown.show .dropdown-menu {
+	display: block;
+}
+
+.btn-action {
+	margin-bottom: 0px;
+	margin-top: 0px;
+}
+
+.diagram-header {
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 10px;
+}
+
+.relay-legend {
+	justify-content: center;
+}
+
+.diagram-container .table-responsive {
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+	position: relative;
+}
+
+/* En móvil, antes desplazar que aplastar: la tabla conserva su ancho natural
+   (el que necesitan sus columnas) y es .table-responsive quien desplaza. */
+.diagram-container .table-responsive table {
+	width: max-content;
+	min-width: 100%;
+	max-width: none;
+}
+
+.diagram-container .table-responsive table td:nth-child(1),
+.diagram-container .table-responsive table th:nth-child(1) {
+	position: sticky;
+	left: 0;
+	background: rgba(16, 28, 46, 0.95);
+	z-index: 3;
+	min-width: 40px;
+}
+
+.diagram-container .table-responsive table thead th {
+	position: sticky;
+	top: 0;
+	z-index: 4;
+}
+
+.custom-nav .pro-badge-item {
+	margin-bottom: 4px;
+}
+
+.custom-nav .pro-badge {
+	font-size: 12px;
+	padding: 0 6px;
+	opacity: 0.5;
+	letter-spacing: 0.3px;
+	color: rgba(255, 59, 48, 0.75);
+	border-color: rgba(255, 59, 48, 0.4);
+}
+
+}

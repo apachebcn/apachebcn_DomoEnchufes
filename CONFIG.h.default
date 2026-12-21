@@ -1,0 +1,16 @@
+/*
+Para compilar con soporte de red (página web, OTA, NTP, etc.)
+*/
+#define CONFIG_COMPILE_WITH_NETWORK 1
+
+
+/*
+Servidor VPS que sirve los assets del webserver (css/js/imágenes).
+IMPORTANTE: sin '/' final; las rutas empiezan por '/' y se añaden con
+VPS_ASSETS()/VPS_CSS()/VPS_JS() (ver VERSION.h), que además añaden el sufijo de
+cache-busting "?v=<versión>".
+
+Valor por defecto (compilado). En tiempo de ejecución se usa la variable
+configurable CFG_VPS_SERVER_ASSETS (id 184); si está vacía se usa este default.
+*/
+#define VPS_SERVER_ASSETS_DEFAULT "....."
