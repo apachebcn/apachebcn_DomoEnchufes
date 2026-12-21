@@ -32,9 +32,9 @@ conectado a la misma red. Las páginas se sirven desde el VPS y consultan el ESP
 - **SISTEMA**: configuración de red, seguridad, depuración, actualización OTA,
   tests de hardware e información del dispositivo.
 
-![](Readme_pictures/web-home.jpg)
-![](Readme_pictures/web-config-buttons.jpg)
-![](Readme_pictures/web-ota-update.jpg)
+![](Readme_pictures/web-home.png)
+![](Readme_pictures/web-config-buttons.png)
+![](Readme_pictures/web-ota-update.png)
 
 ## Firmware
 
