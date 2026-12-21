@@ -20,6 +20,22 @@ Foto de pcb *Interfaz*:
 
 ![](Readme_pictures/foto_pcb_interfaz.jpg)
 
+# Webserver
+
+La web del ESP32 permite controlar y configurar los enchufes desde cualquier navegador
+conectado a la misma red. Las páginas se sirven desde el VPS y consultan el ESP32 por WiFi.
+
+- **HOME**: estado de cada enchufe, tiempo encendido, encendido/apagado individual,
+  pulsación larga y `APAGAR TODO`. Los valores se actualizan automáticamente cada 5 s.
+- **BOTONES**: nombre de cada enchufe, botones que se activan con la pulsación larga,
+  temporizadores de encendido/apagado y pitido del panel.
+- **SISTEMA**: configuración de red, seguridad, depuración, actualización OTA,
+  tests de hardware e información del dispositivo.
+
+![](Readme_pictures/web-home.jpg)
+![](Readme_pictures/web-config-buttons.jpg)
+![](Readme_pictures/web-ota-update.jpg)
+
 ## Firmware
 
 ESP32 con ESP-IDF (>= 6.0) y webserver propio. Las páginas (HTML/CSS/JS) no se
