@@ -240,6 +240,11 @@ function hwNumDev(pin, labelKey, def, model) {
 
 // Texto de la asignación: los LEDs del panel se llaman "Led <nombre del botón>"
 function hwPinText(pin, labelKey, def, model, numDev) {
+    // El LED 13 es el testigo de WiFi, no el LED del botón 13 (ButtonOff)
+    if (labelKey === 'led' && String(pin.led || '') === 'LED 13') {
+        return hwPinLabel(pin, labelKey);
+    }
+
     if (labelKey === 'led' && numDev !== null && numDev > 0) {
         var name = hwPlugName(model, numDev);
 
