@@ -197,6 +197,13 @@ input:focus + .slider-green {
   box-shadow: 0 0 20px gray !important;
 }
 
+input:checked + .slider-lightgreen {
+  background-color: lightgreen !important;
+}
+input:focus + .slider-lightgreen {
+  box-shadow: 0 0 20px gray !important;
+}
+
 input:checked + .slider-blue {
   background-color: blue !important;
 }

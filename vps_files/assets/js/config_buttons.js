@@ -120,8 +120,8 @@ function cbButtonRow(b) {
         "<td class='tdc'>" + cbSwitch('C_' + base, b.en, 'green') + "</td>" +
         "<td>" + cr_t('C_' + (base + 10), cbAttr(b.name), 'text200', 0) + "</td>" +
         "<td class='tdc'>" + cbToggles('C_' + (base + 20), b.prop, 12, CB_BUTTON_LABELS, 'Botón a encender') + "</td>" +
-        cbTimerCell('C_' + (base + 30), 'C_' + (base + 40), 'C_' + (base + 50), b.tonEn, b.tonDays, b.tonTime, 'blue') +
-        cbTimerCell('C_' + (base + 60), 'C_' + (base + 70), 'C_' + (base + 80), b.toffEn, b.toffDays, b.toffTime, 'coral') +
+        cbTimerCell('C_' + (base + 30), 'C_' + (base + 40), 'C_' + (base + 50), b.tonEn, b.tonDays, b.tonTime, 'lightgreen') +
+        cbTimerCell('C_' + (base + 60), 'C_' + (base + 70), 'C_' + (base + 80), b.toffEn, b.toffDays, b.toffTime, 'red') +
         "</tr>";
 
     return html;

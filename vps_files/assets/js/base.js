@@ -340,6 +340,7 @@ function cr_bs1(cn, cv, wtd, c) {
     var ch = "";
     var color = "";
     if (c == "green") color = "slider-green";
+    if (c == "lightgreen") color = "slider-lightgreen";
     if (c == "blue") color = "slider-blue";
     if (c == "coral") color = "slider-coral";
     if (c == "red") color = "slider-red";
