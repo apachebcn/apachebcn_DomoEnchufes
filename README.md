@@ -13,12 +13,12 @@ Otra placa pcb de interfaz donde estarán los pulsadores para activar/desactivar
 
 Foto de pcb *Principal*:
 
-![](README_foto_pcb_main.jpg)
-![](README_foto_pcb_main_2.jpg)
+![](Readme_pictures/foto_pcb_main.jpg)
+![](Readme_pictures/foto_pcb_main_2.jpg)
 
 Foto de pcb *Interfaz*:
 
-![](README_foto_pcb_interfaz.jpg)
+![](Readme_pictures/foto_pcb_interfaz.jpg)
 
 ## Firmware
 
