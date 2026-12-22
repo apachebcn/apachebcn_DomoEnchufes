@@ -23,7 +23,7 @@
 // tercer digito, AÑO
 // puedo adjuntar un (build x) si hago varias compilaciones en un mismo día
 
-#define VERSION_BASENAME "21.12.2026"
+#define VERSION_BASENAME "22.12.2026"
 
 // Versión final del firmware.
 #define VERSION VERSION_BASENAME
