@@ -64,6 +64,9 @@ class ShiftLedsClass
         void clearOverride();
         bool isOverride() const { return _overrideActive; }
 
+        // Prueba visual bloqueante: todos los LEDs encendidos durante durationMs y luego apagados
+        void test(uint16_t durationMs);
+
         uint8_t getChain() const { return _chain; }
         uint8_t getCount() const { return _count; }
         bool isReady() const { return _ready; }

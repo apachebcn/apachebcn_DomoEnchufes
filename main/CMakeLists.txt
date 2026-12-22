@@ -26,6 +26,7 @@ idf_component_register(
 
     "status_leds/status_leds.cpp"
     "status_leds/custom/status_leds_define.cpp"
+    "status_leds/custom/status_leds_selftest.cpp"
 
     "beeper/beeper.cpp"
     "beeper/custom/beeper_define.cpp"

@@ -19,6 +19,10 @@ function configTestRender() {
     renderPageContent(expandTemplateScripts(template));
 }
 
+function configTestRunLeds() {
+    r('/webserver_api?action=test_leds', 1, 1);
+}
+
 function configTestRunRelays() {
     r('/webserver_api?action=test_relays', 1, 1);
 }

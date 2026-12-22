@@ -20,6 +20,7 @@
 #include "shiftbus_165_595/custom/shiftbus_define.h"
 #include "relays595/relays595.h"
 #include "relays595/custom/relays595_selftest.h"
+#include "status_leds/custom/status_leds_selftest.h"
 #include "ota_update/ota_update.h"
 #include "webserver/webserver.h"
 
@@ -52,6 +53,13 @@ void cue_lazy_action_test_relays(const char* function_name)
 {
     lazy_action_test_relays = true;
     printUart("Acción diferida: TEST RELAYS solicitada desde '%s'", function_name);
+}
+
+volatile bool lazy_action_test_leds = false;
+void cue_lazy_action_test_leds(const char* function_name)
+{
+    lazy_action_test_leds = true;
+    printUart("Acción diferida: TEST LEDS solicitada desde '%s'", function_name);
 }
 
 #if CONFIG_COMPILE_WITH_NETWORK == 1
@@ -88,6 +96,12 @@ void taskLazyActions(void* pvParameters)
             lazy_action_config_clear_no_network = false;
             printUart("RUN lazy_action_config_clear_no_network");
             ConfigVar::ResetKeepingNetworkValues();
+        }
+        if (lazy_action_test_leds)
+        {
+            lazy_action_test_leds = false;
+            printUart("RUN lazy_action_test_leds");
+            ledsTestWalk(2000);
         }
         if (lazy_action_test_relays)
         {

@@ -75,7 +75,7 @@ Comandos disponibles (no distinguen mayúsculas; `HELP`, `AYUDA` o `INFO` muestr
 | `WIFI STATUS` / `WIFI SCAN` / `WIFI CONNECT` / `WIFI DISCONNECT` | Estado y control del WiFi |
 | `OTA VERSION` / `OTA UPDATE` | Versión publicada en el servidor OTA / descargar e instalar |
 | `LOG GENERAL {0-4}` / `LOG NETWORK {0-4}` | Nivel de log |
-| `TEST TASKS` / `TEST RELAYS` | Pruebas de hardware de relés |
+| `TEST TASKS` / `TEST RELAYS` / `TEST LEDS` | Pruebas de hardware de relés y LEDs |
 | `MEMFREE` / `REBOOT` | Memoria libre / reiniciar |
 
 Ejemplo: cambiar la red y los servidores de assets y OTA.

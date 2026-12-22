@@ -13,6 +13,8 @@
 static const char* LOG_TAG __attribute__((unused)) = "StatusLedsClass";
 
 #include "driver/gpio.h"
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
 
 #include "print_uart/print_uart.h"
 
@@ -76,7 +78,26 @@ void StatusLedsClass::setDownloading(bool on)
 {
     _write(_config.pinOta, on);
     _write(_config.pinWifi, on);
+}
 
 
-	
+void StatusLedsClass::test(uint16_t durationMs)
+{
+    if (!_ready)
+    {
+        printUart("❌ TEST LEDS: LEDs de estado de la placa principal no listos\n\r");
+        return;
+    }
+
+    printUart("TEST LEDS -> principal todos ON (%u ms)\n\r", (unsigned)durationMs);
+
+    _write(_config.pinPower, true);
+    _write(_config.pinWifi, true);
+    _write(_config.pinOta, true);
+    vTaskDelay(pdMS_TO_TICKS(durationMs));
+
+    _write(_config.pinPower, false);
+    _write(_config.pinWifi, false);
+    _write(_config.pinOta, false);
+    printUart("TEST LEDS -> principal todos OFF\n\r");
 }

@@ -44,6 +44,7 @@ void initHelpEntries()
     // TEST
     helpEntries.push_back({"TEST", "TEST TASKS", "Test de tareas: muestra información de uso de memoria y stack de las tareas"});
     helpEntries.push_back({"TEST", "TEST RELAYS", "Recorre los relés 1..12 uno a uno (500 ms cada uno), luego todos ON/OFF"});
+    helpEntries.push_back({"TEST", "TEST LEDS", "Enciende todos los LEDs 2 s y los apaga (placa principal y placa interface si está activada)"});
 
     // UPDATE
     helpEntries.push_back({"UPDATE", "VERSION", "Muestra la versión actual del firmware"});

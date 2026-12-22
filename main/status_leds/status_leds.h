@@ -50,5 +50,8 @@ class StatusLedsClass
         // Descarga OTA en curso
         void setDownloading(bool on);
 
+        // Prueba visual bloqueante: todos los LEDs encendidos durante durationMs y luego apagados
+        void test(uint16_t durationMs);
+
         bool isReady() const { return _ready; }
 };

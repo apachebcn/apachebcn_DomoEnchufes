@@ -188,6 +188,7 @@ CONFIG RESET                  # Restaurar configuración por defecto
 ```bash
 # Comandos de prueba
 TEST RELAYS          # Recorrer los relés 1..12 uno a uno
+TEST LEDS            # Recorrer todos los leds de la placa principal y placa interface
 TEST WIFI            # Probar conectividad WiFi
 TEST ALL             # Ejecutar todas las pruebas
 ```

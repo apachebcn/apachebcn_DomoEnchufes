@@ -88,6 +88,12 @@ bool add_html_action(const std::string& action, std::string& html_response, http
         return true;  // Acción encontrada
     }
     #endif
+    else if (action == "test_leds")
+    {
+        cue_lazy_action_test_leds("add_html_action");
+        html_response = "Comando recibido OK";
+        return true;  // Acción encontrada
+    }
     else if (action == "test_relays")
     {
         cue_lazy_action_test_relays("add_html_action");

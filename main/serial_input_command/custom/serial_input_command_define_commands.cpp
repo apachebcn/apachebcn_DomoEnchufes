@@ -259,6 +259,14 @@ bool SerialInputCommand::runInputCommand(std::string inputCompleted)
 		return true;
 	}
 	
+	command = "TEST LEDS";  // Comando literal
+	if (inputCompletedUpper == command)
+	{
+		cue_lazy_action_test_leds("serial_input_command_define_commands.cpp");
+		message_cue_task();
+		return true;
+	}
+	
 	command = "LOG GENERAL ";  // Comando con argumento
 	if (inputCompletedUpper.rfind(command, 0) == 0)
 	{

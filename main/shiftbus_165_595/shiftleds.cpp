@@ -12,6 +12,9 @@
 
 static const char* LOG_TAG __attribute__((unused)) = "ShiftLedsClass";
 
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
+
 #include "print_uart/print_uart.h"
 #include "print_uart/custom/levels.h"
 
@@ -170,4 +173,28 @@ void ShiftLedsClass::clearOverride()
 
     _overrideActive = false;
     _write();
+}
+
+
+void ShiftLedsClass::test(uint16_t durationMs)
+{
+    if (!_ready)
+    {
+        printUart("❌ TEST LEDS: LEDs de la placa interface no listos "
+                  "(CFG_INTERFACE_ENABLE = 0 o bus del panel sin configurar)\n\r");
+        return;
+    }
+
+    printUart("TEST LEDS -> interface todos ON (%u ms)\n\r", (unsigned)durationMs);
+
+    _overrideActive = true;
+    _overrideMask = _usedMask;
+    _write();
+    vTaskDelay(pdMS_TO_TICKS(durationMs));
+
+    _overrideMask = 0;
+    _write();
+    _overrideActive = false;
+    _write();
+    printUart("TEST LEDS -> interface todos OFF\n\r");
 }

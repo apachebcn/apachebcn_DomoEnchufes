@@ -20,4 +20,5 @@ void cue_lazy_action_reboot(const char* function_name);
 #endif
 void cue_lazy_action_config_clear(const char* function_name);
 void cue_lazy_action_config_clear_no_network(const char* function_name);
+void cue_lazy_action_test_leds(const char* function_name);
 void cue_lazy_action_test_relays(const char* function_name);
