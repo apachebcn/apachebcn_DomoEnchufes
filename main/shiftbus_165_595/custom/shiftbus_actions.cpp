@@ -169,8 +169,9 @@ bool shiftbusLongPressPlug(ShiftButtonClass* button, const char* origin)
 
         ShiftButtonClass* target = shiftbusPanel().getButton(i);
 
-        // La pulsación larga nunca cambia el botón pulsado (no lo apaga)
-        if (target == nullptr || target == button || !buttonEnabled(target) || target->getStateOn())
+        // La pulsación larga solo enciende: si el propio botón pulsado está en
+        // su máscara y apagado, también se enciende (nunca se apaga)
+        if (target == nullptr || !buttonEnabled(target) || target->getStateOn())
         {
             continue;
         }
