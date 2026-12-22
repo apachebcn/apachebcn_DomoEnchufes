@@ -81,7 +81,7 @@ void StatusLedsClass::setDownloading(bool on)
 }
 
 
-void StatusLedsClass::test(uint16_t durationMs)
+void StatusLedsClass::testOn()
 {
     if (!_ready)
     {
@@ -89,15 +89,37 @@ void StatusLedsClass::test(uint16_t durationMs)
         return;
     }
 
-    printUart("TEST LEDS -> principal todos ON (%u ms)\n\r", (unsigned)durationMs);
+    printUart("TEST LEDS -> principal todos ON\n\r");
 
     _write(_config.pinPower, true);
     _write(_config.pinWifi, true);
     _write(_config.pinOta, true);
-    vTaskDelay(pdMS_TO_TICKS(durationMs));
+}
+
+
+void StatusLedsClass::testOff()
+{
+    if (!_ready)
+    {
+        return;
+    }
 
     _write(_config.pinPower, false);
     _write(_config.pinWifi, false);
     _write(_config.pinOta, false);
     printUart("TEST LEDS -> principal todos OFF\n\r");
+}
+
+
+void StatusLedsClass::test(uint16_t durationMs)
+{
+    testOn();
+
+    if (!_ready)
+    {
+        return;
+    }
+
+    vTaskDelay(pdMS_TO_TICKS(durationMs));
+    testOff();
 }

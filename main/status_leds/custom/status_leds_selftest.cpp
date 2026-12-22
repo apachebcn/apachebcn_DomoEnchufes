@@ -10,6 +10,9 @@
  */
 #include "CONFIG.h"
 
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
+
 #include "print_uart/print_uart.h"
 #include "config_var/config_var.h"
 #include "status_leds/custom/status_leds_define.h"
@@ -26,19 +29,31 @@ void ledsTestWalk(uint16_t durationMs)
               interfaceEnabled ? " + placa interface" : "");
     printUart("##################################################################\n\r");
 
-    statusLeds().test(durationMs);
+    statusLeds().testOn();
 
+    bool interfaceTested = false;
     if (!interfaceEnabled)
     {
         printUart("TEST LEDS -> placa interface desactivada (CFG_INTERFACE_ENABLE = 0), se omite\n\r");
-        return;
     }
-
-    if (!panelLeds().isReady())
+    else if (!panelLeds().isReady())
     {
         printUart("⚠️ TEST LEDS -> placa interface activada pero el bus del panel no está listo, se omite\n\r");
-        return;
+    }
+    else
+    {
+        panelLeds().testOn();
+        interfaceTested = true;
     }
 
-    panelLeds().test(durationMs);
+    if (statusLeds().isReady() || interfaceTested)
+    {
+        vTaskDelay(pdMS_TO_TICKS(durationMs));
+    }
+
+    statusLeds().testOff();
+    if (interfaceTested)
+    {
+        panelLeds().testOff();
+    }
 }

@@ -50,6 +50,10 @@ class StatusLedsClass
         // Descarga OTA en curso
         void setDownloading(bool on);
 
+        // Prueba visual no bloqueante: encender / apagar todos los LEDs
+        void testOn();
+        void testOff();
+
         // Prueba visual bloqueante: todos los LEDs encendidos durante durationMs y luego apagados
         void test(uint16_t durationMs);
 

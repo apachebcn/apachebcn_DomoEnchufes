@@ -176,7 +176,7 @@ void ShiftLedsClass::clearOverride()
 }
 
 
-void ShiftLedsClass::test(uint16_t durationMs)
+void ShiftLedsClass::testOn()
 {
     if (!_ready)
     {
@@ -185,16 +185,38 @@ void ShiftLedsClass::test(uint16_t durationMs)
         return;
     }
 
-    printUart("TEST LEDS -> interface todos ON (%u ms)\n\r", (unsigned)durationMs);
+    printUart("TEST LEDS -> interface todos ON\n\r");
 
     _overrideActive = true;
     _overrideMask = _usedMask;
     _write();
-    vTaskDelay(pdMS_TO_TICKS(durationMs));
+}
+
+
+void ShiftLedsClass::testOff()
+{
+    if (!_ready)
+    {
+        return;
+    }
 
     _overrideMask = 0;
     _write();
     _overrideActive = false;
     _write();
     printUart("TEST LEDS -> interface todos OFF\n\r");
+}
+
+
+void ShiftLedsClass::test(uint16_t durationMs)
+{
+    testOn();
+
+    if (!_ready)
+    {
+        return;
+    }
+
+    vTaskDelay(pdMS_TO_TICKS(durationMs));
+    testOff();
 }
