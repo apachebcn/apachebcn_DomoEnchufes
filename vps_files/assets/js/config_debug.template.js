@@ -40,11 +40,12 @@ window.CONFIG_DEBUG_TEMPLATE = "" +
   "</div>" +
   "<div class='diagram-footer'>" +
   "Los logs tienen salida en el puerto serie del ESP32" +
-  "</div><br>" +
+  "</div>" +
   "</div>" +
 
   "<div class='diagram-container'>" +
   "<div class='diagram-header'><div class='diagram-title'>BUTTON LOGS</div></div>" +
+  "<script>cr_bt_s();</script>" +
   "<div class='table-responsive' style='margin-top:10px'>" +
   "<table class='custom-table' border='1' cellspacing='4' cellpadding='4'>" +
   "<thead>" +
