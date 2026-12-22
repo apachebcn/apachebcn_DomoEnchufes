@@ -33,6 +33,7 @@ static std::map<std::string, std::string> buildPageVars()
     vars["PAGE_CSS_TAG"] = "<link rel='stylesheet' href='" + vpsAssetUrl("/css/config_buttons.css") + "'>";
     vars["BUTTONS_JSON"] = ButtonsView::toJson();
     vars["BEEP_ON_BUTTON"] = ConfigVar::getValueBoolByName("CFG_BEEP_ON_BUTTON") ? "1" : "0";
+    vars["BUTTON_OFF_KEEP_ON"] = ConfigVar::getValueByName("CFG_BUTTON_OFF_KEEP_ON");
 
     return vars;
 }

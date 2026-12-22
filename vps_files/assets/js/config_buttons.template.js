@@ -8,11 +8,7 @@ window.CONFIG_BUTTONS_TEMPLATE = "" +
   "<form class='SL' method='POST'>" +
   "<script>cr_bt_s();</script>" +
   "<div class='diagram-container'>" +
-  "<div class='diagram-header'><div class='diagram-title'>BOTONES</div></div>" +
-  "<p class='cb-legend'>" +
-  "  <b>Propagar:</b> al mantener pulsado el botón se encienden los botones marcados." +
-  "  <br><b>Encender / Apagar:</b> activar el temporizador, días (L M X J V S D) y hora (HH:MM, hora local)." +
-  "</p>" +
+  "<div class='diagram-header'><div class='diagram-title'>CONFIGURAR BOTONES</div></div>" +
   "{{BEEP_ON_BUTTON_ROW}}" +
   "<div class='table-responsive cb-table-wrapper'>" +
   "<table class='custom-table cb-table'>" +
@@ -27,6 +23,21 @@ window.CONFIG_BUTTONS_TEMPLATE = "" +
   "  </tr>" +
   "  </thead>" +
   "  <tbody>{{BUTTON_ROWS}}</tbody>" +
+  "</table>" +
+  "</div>" +
+  "</div>" +
+  "<div class='diagram-container'>" +
+  "<div class='diagram-header'><div class='diagram-title'>CONFIGURAR BOTÓN APAGAR</div></div>" +
+  "<div class='cb-legend'>Pulsación corta: apaga todo.<br>" +
+  "Pulsación larga: apaga todo excepto los siguientes enchufes</div>" +
+  "<div class='table-responsive cb-table-wrapper'>" +
+  "<table class='custom-table cb-table'>" +
+  "  <thead class='thead-dark'>" +
+  "  <tr>" +
+  "    <th>Enchufes que se mantienen encendidos con pulsación larga</th>" +
+  "  </tr>" +
+  "  </thead>" +
+  "  <tbody><tr><td class='tdc'>{{BUTTON_OFF_KEEP_ON_ROW}}</td></tr></tbody>" +
   "</table>" +
   "</div>" +
   "</div>" +

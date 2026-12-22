@@ -73,6 +73,7 @@ table td {
 <p>
   <b>Id:</b> <code>1000 + (botón-1)*100 + campo*10</code> &nbsp;·&nbsp;
   <code>LONG_PRESS_PROPAGATE</code> = 12 bits (uno por botón) &nbsp;·&nbsp;
+  <code>CFG_BUTTON_OFF_KEEP_ON</code> = 12 bits (enchufes que no apaga la pulsación larga del botón APAGAR) &nbsp;·&nbsp;
   <code>TIMER_*_DAYS</code> = 7 bits (L M X J V S D) &nbsp;·&nbsp;
   <code>TIMER_*_TIME</code> = hora local <code>HH:MM</code>
 </p>
@@ -193,6 +194,7 @@ table td {
 <tr><td>2160</td><td>CFG_BUTTON12_TIMER_OFF_ENABLE</td><td>CONFIG_VALUE_TYPE_BOOLEAN</td><td>0</td><td>0</td><td>1</td></tr>
 <tr><td>2170</td><td>CFG_BUTTON12_TIMER_OFF_DAYS</td><td>CONFIG_VALUE_TYPE_STRING</td><td>1111111</td><td>0</td><td>7</td></tr>
 <tr><td>2180</td><td>CFG_BUTTON12_TIMER_OFF_TIME</td><td>CONFIG_VALUE_TYPE_TIME</td><td>00:00</td><td>0</td><td>0</td></tr>
+<tr><td>2200</td><td>CFG_BUTTON_OFF_KEEP_ON</td><td>CONFIG_VALUE_TYPE_STRING</td><td>000000000000</td><td>0</td><td>12</td></tr>
 </table>
 
 <H2>Debug</H2>

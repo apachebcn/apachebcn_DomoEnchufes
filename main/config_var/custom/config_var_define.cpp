@@ -350,6 +350,10 @@ void ConfigVar::loadMap()
 	addVar("Buttons", 2180, "CFG_BUTTON12_TIMER_OFF_TIME",
 			CONFIG_VALUE_TYPE_TIME, "00:00", 0, 0);
 
+	// ---------------- Botón APAGAR (SWOFF) ----------------
+	addVar("Buttons", 2200, "CFG_BUTTON_OFF_KEEP_ON",
+			CONFIG_VALUE_TYPE_STRING, "000000000000", 0, 12);
+
 
     /*
     DEBUG
@@ -404,6 +408,11 @@ const char* ConfigVar::_getHelp(const char* name)
 
     // Botones: los ids de todos los botones comparten los mismos sufijos
     std::string varName(name);
+
+    if (varName == "CFG_BUTTON_OFF_KEEP_ON")
+    {
+        return "12 bits, uno por botón: con pulsación LARGA del botón APAGAR se apaga todo excepto los enchufes con bit a 1. Ej. '000000000011' mantiene encendidos los botones 1 y 2 en la pulsación larga";
+    }
 
     if (varName.find("_LONG_PRESS_PROPAGATE") != std::string::npos)
     {

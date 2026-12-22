@@ -193,6 +193,33 @@ bool shiftbusLongPressPlug(ShiftButtonClass* button, const char* origin)
 }
 
 
+// Botón APAGAR (SWOFF) con pulsación larga: apaga todos los enchufes menos los
+// marcados en CFG_BUTTON_OFF_KEEP_ON (12 bits, uno por enchufe).
+static void shiftbusButtonOffAction()
+{
+    const std::string keepMask = ConfigVar::getValueByName("CFG_BUTTON_OFF_KEEP_ON");
+
+    for (uint8_t i = 0; i < SB_RELAY_BUTTON_COUNT; ++i)
+    {
+        if (i < keepMask.size() && keepMask[i] == '1')
+        {
+            continue;
+        }
+
+        ShiftButtonClass* button = shiftbusPanel().getButton(i);
+        if (button != nullptr && button->getStateOn())
+        {
+            button->setStateOn(false);
+            button->noteStateChange(false);
+        }
+
+        Relays595.setRelay(static_cast<uint8_t>(i + 1), false);
+        shiftbusPlugNoteState(static_cast<uint8_t>(i + 1), false);
+        panelLeds().set(static_cast<uint8_t>(i + 1), false);
+    }
+}
+
+
 void button_pressed_action(std::string buttonName)
 {
     (void)buttonName;
@@ -263,9 +290,11 @@ void button_long_closed_action(std::string buttonName)
 
     beepButtonAction(true);
 
-    // SWOFF no tiene acción: la actualización OTA solo se lanza desde la web
+    // SWOFF con pulsación larga: apaga todo excepto CFG_BUTTON_OFF_KEEP_ON
     if (buttonName == BUTTON_SWOFF_NAME)
     {
+        shiftbusButtonOffAction();
+        printUartI(LOG_TAG_BUTTONS, "SWOFF largo: relés a OFF (excepto CFG_BUTTON_OFF_KEEP_ON)");
         return;
     }
 

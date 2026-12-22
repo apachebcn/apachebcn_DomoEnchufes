@@ -34,19 +34,20 @@ function cbHidden(cfgName, value, len) {
     return "<input type='hidden' id='hid_" + cfgName + "' name='" + cfgName + "' value='" + cbBits(value, len) + "'>";
 }
 
-function cbToggle(cfgName, index, on, label, len, title) {
-    return "<button type='button' class='cb-bit" + (on ? " cb-bit-on" : "") + "'" +
+function cbToggle(cfgName, index, on, label, len, title, extraClass) {
+    return "<button type='button' class='cb-bit" + (on ? " cb-bit-on" : "") +
+        (extraClass ? " " + extraClass : "") + "'" +
         " id='bit_" + cfgName + "_" + index + "'" +
         " data-cfg='" + cfgName + "' data-idx='" + index + "' data-len='" + len + "'" +
         " title='" + title + "'>" + label + "</button>";
 }
 
-function cbToggles(cfgName, value, len, labels, title) {
+function cbToggles(cfgName, value, len, labels, title, extraClass) {
     var v = cbBits(value, len);
 
     var html = "<div class='cb-bits' id='bits_" + cfgName + "'>";
     for (var i = 0; i < len; i++) {
-        html += cbToggle(cfgName, i, v.charAt(i) === '1', labels[i], len, title);
+        html += cbToggle(cfgName, i, v.charAt(i) === '1', labels[i], len, title, extraClass);
     }
     html += "</div>" + cbHidden(cfgName, v, len);
     return html;
@@ -147,9 +148,12 @@ function configButtonsRender(model) {
         rows += cbButtonRow(buttons[i]);
     }
 
+    var keepOn = cbBits(data.buttonOffKeepOn, 12);
+
     var tokens = {
         BUTTON_ROWS: rows,
-        BEEP_ON_BUTTON_ROW: cbBeepRow(data)
+        BEEP_ON_BUTTON_ROW: cbBeepRow(data),
+        BUTTON_OFF_KEEP_ON_ROW: cbToggles('N_CFG_BUTTON_OFF_KEEP_ON', keepOn, 12, CB_BUTTON_LABELS, 'Mantener encendido', 'cb-bit-red')
     };
 
     var html = Object.keys(tokens).reduce(function(acc, key) {
