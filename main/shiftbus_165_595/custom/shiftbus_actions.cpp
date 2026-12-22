@@ -20,6 +20,22 @@
 #include "beeper/custom/beeper_define.h"
 
 
+static void beepButtonAction(bool doubleBeep)
+{
+    if (ConfigVar::getValueBoolByName("CFG_BEEP_ON_BUTTON"))
+    {
+        if (doubleBeep)
+        {
+            beeperDoubleBeep(BEEP_FREQ_HZ, BEEP_BUTTON_MS);
+        }
+        else
+        {
+            beeperBeep(BEEP_FREQ_HZ, BEEP_BUTTON_MS);
+        }
+    }
+}
+
+
 // Tag de log del botón implicado (así cada mensaje obedece a CFG_LOG_LEVEL_BTN<n>).
 static const char* buttonLogTag(const ShiftButtonClass* button)
 {
@@ -49,6 +65,21 @@ static int plugIndex(const ShiftButtonClass* button)
 }
 
 
+// Los botones 1..12 se activan/desactivan con CFG_BUTTONn_ENABLE. Los botones
+// sin relé (SWOFF) no tienen configuración y siempre están activos.
+static bool buttonEnabled(const ShiftButtonClass* button)
+{
+    const int index = plugIndex(button);
+    if (index < 0)
+    {
+        return true;
+    }
+
+    const std::string name = "CFG_BUTTON" + std::to_string(index + 1) + "_ENABLE";
+    return ConfigVar::getValueBoolByName(name.c_str());
+}
+
+
 // Aplica el estado lógico del enchufe al relé y al LED del panel
 static void applyPlugState(ShiftButtonClass* button, bool on)
 {
@@ -71,7 +102,7 @@ static void applyPlugState(ShiftButtonClass* button, bool on)
 
 bool shiftbusTogglePlug(ShiftButtonClass* button, const char* origin)
 {
-    if (button == nullptr)
+    if (button == nullptr || !buttonEnabled(button))
     {
         return false;
     }
@@ -93,7 +124,7 @@ bool shiftbusTogglePlug(ShiftButtonClass* button, const char* origin)
 
 bool shiftbusSetPlug(ShiftButtonClass* button, bool on, const char* origin)
 {
-    if (button == nullptr)
+    if (button == nullptr || !buttonEnabled(button))
     {
         return false;
     }
@@ -118,7 +149,7 @@ bool shiftbusSetPlug(ShiftButtonClass* button, bool on, const char* origin)
 bool shiftbusLongPressPlug(ShiftButtonClass* button, const char* origin)
 {
     const int index = plugIndex(button);
-    if (index < 0)
+    if (index < 0 || !buttonEnabled(button))
     {
         return false;
     }
@@ -137,7 +168,9 @@ bool shiftbusLongPressPlug(ShiftButtonClass* button, const char* origin)
         }
 
         ShiftButtonClass* target = shiftbusPanel().getButton(i);
-        if (target == nullptr || target->getStateOn())
+
+        // La pulsación larga nunca cambia el botón pulsado (no lo apaga)
+        if (target == nullptr || target == button || !buttonEnabled(target) || target->getStateOn())
         {
             continue;
         }
@@ -163,11 +196,6 @@ bool shiftbusLongPressPlug(ShiftButtonClass* button, const char* origin)
 void button_pressed_action(std::string buttonName)
 {
     (void)buttonName;
-
-    if (ConfigVar::getValueBoolByName("CFG_BEEP_ON_BUTTON"))
-    {
-        beeperBeep(BEEP_FREQ_HZ, BEEP_BUTTON_MS);
-    }
 }
 
 
@@ -176,10 +204,12 @@ void button_short_closed_action(std::string buttonName)
     ShiftBusClass& panel = shiftbusPanel();
 
     ShiftButtonClass* button = panel.getButtonByName(buttonName);
-    if (button == nullptr)
+    if (button == nullptr || !buttonEnabled(button))
     {
         return;
     }
+
+    beepButtonAction(false);
 
     // SWOFF no controla ningún relé: es el apagado general. Se apaga también
     // la cadena 595 (no solo la alimentación/OE): así al soltar el botón los
@@ -225,13 +255,21 @@ void button_short_opened_action(std::string buttonName)
 
 void button_long_closed_action(std::string buttonName)
 {
+    ShiftButtonClass* button = shiftbusPanel().getButtonByName(buttonName);
+    if (button == nullptr || !buttonEnabled(button))
+    {
+        return;
+    }
+
+    beepButtonAction(true);
+
     // SWOFF no tiene acción: la actualización OTA solo se lanza desde la web
     if (buttonName == BUTTON_SWOFF_NAME)
     {
         return;
     }
 
-    shiftbusLongPressPlug(shiftbusPanel().getButtonByName(buttonName), "pulsación larga");
+    shiftbusLongPressPlug(button, "pulsación larga");
 }
 
 

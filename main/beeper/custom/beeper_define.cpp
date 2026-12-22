@@ -18,6 +18,10 @@
 
 static BeeperClass s_beeper;
 
+static esp_timer_handle_t s_doubleBeepTimer = nullptr;
+static uint16_t s_doubleBeepFreq = BEEP_FREQ_HZ;
+static uint16_t s_doubleBeepDurationMs = BEEP_BUTTON_MS;
+
 static const BeeperConfig s_config =
 {
     BEEP_PIN,
@@ -26,6 +30,13 @@ static const BeeperConfig s_config =
     LEDC_CHANNEL_0,
     LEDC_TIMER_10_BIT
 };
+
+
+static void doubleBeepSecondTone(void* arg)
+{
+    (void)arg;
+    s_beeper.tone(s_doubleBeepFreq, s_doubleBeepDurationMs);
+}
 
 
 const BeeperConfig& beeperGetConfig()
@@ -49,6 +60,37 @@ void beeperSetup()
 void beeperBeep(uint16_t freqHz, uint16_t durationMs)
 {
     s_beeper.tone(freqHz, durationMs);
+}
+
+
+void beeperDoubleBeep(uint16_t freqHz, uint16_t durationMs)
+{
+    if (freqHz == 0 || durationMs == 0)
+    {
+        return;
+    }
+
+    s_doubleBeepFreq = freqHz;
+    s_doubleBeepDurationMs = durationMs;
+
+    s_beeper.tone(freqHz, durationMs);
+
+    if (s_doubleBeepTimer == nullptr)
+    {
+        esp_timer_create_args_t args = {};
+        args.callback = &doubleBeepSecondTone;
+        args.arg = nullptr;
+        args.dispatch_method = ESP_TIMER_TASK;
+        args.name = "beeper_double";
+
+        if (esp_timer_create(&args, &s_doubleBeepTimer) != ESP_OK)
+        {
+            return;
+        }
+    }
+
+    esp_timer_stop(s_doubleBeepTimer);
+    esp_timer_start_once(s_doubleBeepTimer, (uint64_t)(durationMs + BEEP_DOUBLE_GAP_MS) * 1000);
 }
 
 
