@@ -81,12 +81,12 @@ function cbSwitch(cfgName, on, color) {
         "</label>";
 }
 
-// Fila del ajuste global CFG_BEEP_ON_BUTTON. El campo va por NOMBRE
+// Fila de ajuste global del zumbador. El campo va por NOMBRE
 // (N_<variable>), así el id de configuración no importa.
-function cbBeepRow(data) {
+function cbBeepRow(label, cfgName, on) {
     return "<div class='cb-global-row'>" +
-        "<span class='cb-global-label'>Pitido del panel al pulsar un botón</span>" +
-        cbSwitch('N_CFG_BEEP_ON_BUTTON', String(data && data.beepOnButton) === '1', 'green') +
+        "<span class='cb-global-label'>" + label + "</span>" +
+        cbSwitch(cfgName, on, 'green') +
         "</div>";
 }
 
@@ -152,7 +152,8 @@ function configButtonsRender(model) {
 
     var tokens = {
         BUTTON_ROWS: rows,
-        BEEP_ON_BUTTON_ROW: cbBeepRow(data),
+        BEEP_ON_BUTTON_ROW: cbBeepRow('Pitido del panel al pulsar un botón', 'N_CFG_BEEP_ON_BUTTON', String(data.beepOnButton) === '1'),
+        BEEP_ON_BOOT_ROW: cbBeepRow('Pitido del zumbador al arrancar', 'N_CFG_BEEP_ON_BOOT', String(data.beepOnBoot) === '1'),
         BUTTON_OFF_KEEP_ON_ROW: cbToggles('N_CFG_BUTTON_OFF_KEEP_ON', keepOn, 12, CB_BUTTON_LABELS, 'Mantener encendido', 'cb-bit-red')
     };
 

@@ -6,7 +6,7 @@
   color: #cfe9ff;
 }
 
-/* Ajuste global (CFG_BEEP_ON_BUTTON) encima de la tabla */
+/* Ajustes globales del zumbador (CFG_BEEP_ON_BUTTON / CFG_BEEP_ON_BOOT) encima de la tabla */
 .cb-global-row {
   display: flex;
   align-items: center;

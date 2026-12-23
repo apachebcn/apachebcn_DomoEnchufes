@@ -121,7 +121,6 @@ extern "C" void app_main()
 
     printf("📖 MAIN: INIT BEEPER\n\r");
     beeperSetup();
-    beeperStartupEffect();
 
     // Init NVS (eprom)
     printf("📖 MAIN: INIT NVS\n\r");
@@ -159,6 +158,17 @@ extern "C" void app_main()
     {
         printf("📖 MAIN: LOAD CONFIG FROM NVS\n\r");
         ConfigVar::loadFromEprom();
+    }
+
+    // El efecto de arranque depende de CFG_BEEP_ON_BOOT (ya cargado desde NVS)
+    if (ConfigVar::getValueBoolByName("CFG_BEEP_ON_BOOT"))
+    {
+        printf("📖 MAIN: BEEPER STARTUP EFFECT\n\r");
+        beeperStartupEffect();
+    }
+    else
+    {
+        printf("📖 MAIN: BEEPER STARTUP EFFECT SKIP (CFG_BEEP_ON_BOOT = 0)\n\r");
     }
 
     // El bus del panel depende de CONFIG CFG_INTERFACE_ENABLE, así que va después de la config

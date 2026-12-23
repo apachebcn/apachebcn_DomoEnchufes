@@ -22,6 +22,7 @@ const char* html_template__config_buttons =
 "window.CONFIG_BUTTONS_MODEL = {\n"
 "  buttons: %BUTTONS_JSON%,\n"
 "  beepOnButton: `%BEEP_ON_BUTTON%`,\n"
+"  beepOnBoot: `%BEEP_ON_BOOT%`,\n"
 "  buttonOffKeepOn: `%BUTTON_OFF_KEEP_ON%`\n"
 "};\n"
 "</script>\n"

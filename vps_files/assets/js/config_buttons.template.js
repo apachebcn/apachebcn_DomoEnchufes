@@ -10,6 +10,7 @@ window.CONFIG_BUTTONS_TEMPLATE = "" +
   "<div class='diagram-container'>" +
   "<div class='diagram-header'><div class='diagram-title'>CONFIGURAR BOTONES</div></div>" +
   "{{BEEP_ON_BUTTON_ROW}}" +
+  "{{BEEP_ON_BOOT_ROW}}" +
   "<div class='table-responsive cb-table-wrapper'>" +
   "<table class='custom-table cb-table'>" +
   "  <thead class='thead-dark'>" +

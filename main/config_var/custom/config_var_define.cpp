@@ -65,7 +65,8 @@ void ConfigVar::loadMap()
 
 
 	addVar("General", 55, "CFG_INTERFACE_ENABLE", CONFIG_VALUE_TYPE_BOOLEAN, "1", 0, 1);
-    addVar("General", 60, "CFG_BEEP_ON_BUTTON", CONFIG_VALUE_TYPE_BOOLEAN, "1", 0, 1);
+    addVar("General", 60, "CFG_BEEP_ON_BOOT", CONFIG_VALUE_TYPE_BOOLEAN, "1", 0, 1);
+    addVar("General", 61, "CFG_BEEP_ON_BUTTON", CONFIG_VALUE_TYPE_BOOLEAN, "1", 0, 1);
 
 
 	/*
@@ -389,6 +390,11 @@ const char* ConfigVar::_getHelp(const char* name)
     if (std::string(name) == "CFG_INTERFACE_ENABLE")
     {
         return "1 = placa interface conectada por RJ45 (botones y LEDs fisicos). 0 = desconectada: no se configuran los GPIO del bus y los botones solo se manejan por web. Se aplica al guardar (en caliente, sin reiniciar)";
+    }
+
+    if (std::string(name) == "CFG_BEEP_ON_BOOT")
+    {
+        return "1 = el zumbador emite la secuencia de pitidos al arrancar. 0 = arranque en silencio";
     }
 
     if (std::string(name) == "CFG_NTP_TZ_PRESET")
