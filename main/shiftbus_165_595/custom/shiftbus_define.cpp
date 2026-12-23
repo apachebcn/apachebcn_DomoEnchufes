@@ -294,6 +294,10 @@ void shiftbusSetup()
         printUartI(LOG_TAG_BUTTONS, "arranque: todos los relés a OFF");
     }
 
+    printUart("Pulsación larga configurada: %u s (%u ms)\n\r",
+              (unsigned)BUTTON_LONG_PRESS_SECONDS,
+              (unsigned)(BUTTON_LONG_PRESS_SECONDS * 1000));
+
     // Al arrancar no hay nada que detener: es el mismo camino que el cambio en caliente.
     shiftbusApplyConfig();
 }

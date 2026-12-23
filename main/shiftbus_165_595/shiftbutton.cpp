@@ -96,13 +96,20 @@ void ShiftButtonClass::update(bool newState)
         }
     }
 
+    const int64_t elapsedMs = (esp_timer_get_time() / 1000) - _pressTimeMs;
+
     if (_debounceInProgress && _pressed && !_longPressTriggered && _longPressSeconds > 0 &&
-        ((esp_timer_get_time() / 1000) - _pressTimeMs >= (_longPressSeconds * 1000)))
+        (elapsedMs >= (static_cast<int64_t>(_longPressSeconds) * 1000)))
     {
         _longPressTriggered = true;
         _longState = true;
 
         _logEvent("presionado largo");
+        if (!_logTag.empty())
+        {
+            printUartI(_logTag.c_str(), "%s: pulsación larga detectada a los %d ms (configurado %u ms)",
+                       _name.c_str(), (int)elapsedMs, (unsigned)(_longPressSeconds * 1000u));
+        }
 
         button_long_closed_action(getName());
     }
