@@ -102,7 +102,7 @@
 // Botones 1..12 = relés/LEDs 1..12 (los siguientes no controlan ningún relé)
 #define SB_RELAY_BUTTON_COUNT 12
 
-#define BUTTON_LONG_PRESS_SECONDS 2
+#define BUTTON_LONG_PRESS_SECONDS 1
 
 // ===================== Botón físico SWOFF (sin acción propia) =====================
 // No controla relé y ninguna pulsación hace nada: la actualización OTA solo se
