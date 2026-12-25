@@ -1,7 +1,7 @@
 # Scripts del firmware
 
 Scripts de apoyo para compilar, flashear, exportar y publicar el firmware.
-Los scripts ejecutables ([`build_flash.py`](build_flash.py),
+Los scripts ejecutables ([`build_flash_monitor.py`](build_flash_monitor.py),
 [`monitor.py`](monitor.py), [`build_upload_to_ota_server.py`](build_upload_to_ota_server.py)
 y [`export_build_files.py`](export_build_files.py)) pueden ejecutarse desde
 cualquier directorio: calculan la raíz del proyecto a partir de su propia
@@ -31,14 +31,14 @@ Según la shell detectada se carga el export correspondiente
 
 ---
 
-## `build_flash.py`
+## `build_flash_monitor.py`
 
 Compila el firmware, lo flashea por USB y abre el monitor serie.
 
 ```bash
-python3 scripts/build_flash.py
-python3 scripts/build_flash.py -p /dev/ttyUSB0
-python3 scripts/build_flash.py --port /dev/ttyACM0
+python3 scripts/build_flash_monitor.py
+python3 scripts/build_flash_monitor.py -p /dev/ttyUSB0
+python3 scripts/build_flash_monitor.py --port /dev/ttyACM0
 ```
 
 Qué hace el script (no necesitas ejecutar `idf.py` a mano):
@@ -76,7 +76,7 @@ Qué hace el script (no necesitas ejecutar `idf.py` a mano):
 1. Comprueba que exista `scripts/config/esp32path.txt` y carga el entorno ESP-IDF.
 2. Abre el monitor serie (`idf.py [-p PUERTO] monitor`).
 
-El puerto serie se resuelve igual que en `build_flash.py` (`-p`/`--port`,
+El puerto serie se resuelve igual que en `build_flash_monitor.py` (`-p`/`--port`,
 `ESP32_PORT`/`ESPPORT` o `config/esp32port.txt`); si no se indica, `idf.py` lo
 autodetecta.
 
@@ -167,7 +167,7 @@ La carpeta `build/export/` se elimina y se vuelve a crear en cada ejecución.
 
 ## `_common.py`
 
-Módulo compartido por `build_flash.py`, `monitor.py` y
+Módulo compartido por `build_flash_monitor.py`, `monitor.py` y
 `build_upload_to_ota_server.py`; no hace falta ejecutarlo a mano. Se apoya en
 `_esp_idf_env.py` para el entorno y la ejecución de `idf.py`. Contiene:
 
@@ -233,10 +233,10 @@ desde otra ubicación afectaría a la carpeta padre equivocada.
 
 | Fichero | Obligatorio en | Descripción |
 |---|---|---|
-| [`config/esp32path.txt`](config/esp32path.txt) | `build_flash.py`, `monitor.py`, `build_upload_to_ota_server.py`, `export_build_files.py` | Ruta de ESP-IDF; admite `~`, variables y comodines |
+| [`config/esp32path.txt`](config/esp32path.txt) | `build_flash_monitor.py`, `monitor.py`, `build_upload_to_ota_server.py`, `export_build_files.py` | Ruta de ESP-IDF; admite `~`, variables y comodines |
 | [`config/firmware_name.txt`](config/firmware_name.txt) | `build_upload_to_ota_server.py`, `export_build_files.py` | Nombre del binario del firmware; debe coincidir con `project(<nombre>)` en `CMakeLists.txt` |
 | [`config/ota_server.txt`](config/ota_server.txt) | `build_upload_to_ota_server.py` | Credenciales SSH y ruta remota OTA |
-| [`config/esp32port.txt`](config/esp32port.txt) | No (opcional) | Puerto serie para `build_flash.py` y `monitor.py` |
+| [`config/esp32port.txt`](config/esp32port.txt) | No (opcional) | Puerto serie para `build_flash_monitor.py` y `monitor.py` |
 
 Para los scripts que localizan el binario, crea `config/firmware_name.txt` a partir
 de [`config/firmware_name.txt.example`](config/firmware_name.txt.example) con el
