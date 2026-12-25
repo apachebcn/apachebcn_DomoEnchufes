@@ -320,6 +320,6 @@ if __name__ == '__main__':
     elif len(sys.argv) == 2 and sys.argv[1] == '--get-firmware-name':
         print(get_firmware_name())
     else:
-        print('Uso: esp_idf_env.py --write-env-exports <fichero> | --get-firmware-name',
+        print('Uso: _esp_idf_env.py --write-env-exports <fichero> | --get-firmware-name',
               file=sys.stderr)
         sys.exit(2)

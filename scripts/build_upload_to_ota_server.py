@@ -10,42 +10,26 @@ import subprocess
 # ─────────────────────────────────────────────────────────────
 # 📁 RUTA RAÍZ DEL PROYECTO
 # ─────────────────────────────────────────────────────────────
-# El script vive en <raíz>/scripts/, así que la raíz del proyecto es la carpeta
-# padre de la carpeta donde se encuentra este archivo. Esto permite ejecutar el
-# script desde cualquier directorio, no solo desde la raíz.
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-PROJECT_ROOT = os.path.dirname(SCRIPT_DIR)
-CONFIG_DIR = os.path.join(SCRIPT_DIR, 'config')
-ESP32PATH_FILE = os.path.join(CONFIG_DIR, 'esp32path.txt')
-SERVER_TXT_FILE = os.path.join(CONFIG_DIR, 'ota_server.txt')
 
 if SCRIPT_DIR not in sys.path:
     sys.path.insert(0, SCRIPT_DIR)
 
-from esp_idf_env import (
-    EXPORT_SCRIPT_NAMES,
+from _common import (
+    PROJECT_ROOT,
+    SERVER_TXT_FILE,
+    build_firmware,
+    check_required_config_files,
+    load_key_value_config,
+)
+from _esp_idf_env import (
+    ESP32PATH_FILE,
     FIRMWARE_NAME_FILE,
     get_firmware_name,
     setup_esp_idf_environment,
-    run_idf_command,
 )
 
-
-def check_required_config_files():
-    """Comprueba que existan los ficheros de configuración necesarios."""
-    missing = [
-        path for path in (ESP32PATH_FILE, SERVER_TXT_FILE, FIRMWARE_NAME_FILE)
-        if not os.path.isfile(path)
-    ]
-    if missing:
-        print("\n❌ ERROR: Faltan ficheros de configuración:")
-        for path in missing:
-            print(f"   - {path}")
-        print("   Crea los ficheros necesarios en scripts/config/ antes de ejecutar el script.\n")
-        sys.exit(1)
-
-
-check_required_config_files()
+check_required_config_files([ESP32PATH_FILE, SERVER_TXT_FILE, FIRMWARE_NAME_FILE])
 
 firmware_name = get_firmware_name()
 
@@ -77,31 +61,13 @@ remote_port = os.environ.get('UPLOAD_REMOTE_PORT')
 remote_path = os.environ.get('UPLOAD_REMOTE_OTA_PATH')
 
 
-def load_server_txt(path):
-    """Carga un fichero de configuración simple con líneas KEY=VALUE.
-    Ignora líneas vacías y comentarios (#).
-    """
-    if not os.path.isfile(path):
-        return {}
-    cfg = {}
-    with open(path, 'r') as f:
-        for line in f:
-            line = line.strip()
-            if not line or line.startswith('#'):
-                continue
-            if '=' not in line:
-                continue
-            k, v = line.split('=', 1)
-            cfg[k.strip()] = v.strip().strip('"').strip("'")
-    return cfg
-
 # ─────────────────────────────────────────────────────────────
-# 🧰 ENTORNO ESP-IDF (cargado desde esp_idf_env.py)
+# 🧰 ENTORNO ESP-IDF (cargado desde _esp_idf_env.py)
 # ─────────────────────────────────────────────────────────────
 
 # Intentar cargar scripts/config/ota_server.txt y usar valores allí como
 # fallback para cualquier variable que no venga de las variables de entorno.
-cfg = load_server_txt(SERVER_TXT_FILE)
+cfg = load_key_value_config(SERVER_TXT_FILE)
 remote_host = remote_host or cfg.get('UPLOAD_REMOTE_HOST')
 remote_user = remote_user or cfg.get('UPLOAD_REMOTE_USER')
 remote_port = remote_port or cfg.get('UPLOAD_REMOTE_PORT')
@@ -345,12 +311,7 @@ if (only_print_variables):
 # 🏗️ COMPILACIÓN DEL FIRMWARE
 # ─────────────────────────────────────────────────────────────
 
-if apply_fullclean:
-    print("\n\r🧹 Limpiando build anterior (idf.py fullclean)...")
-    run_idf_command(["fullclean"], cwd=PROJECT_ROOT)
-
-print("\n\r🔨 Compilando firmware (idf.py build)...")
-run_idf_command(["build"], cwd=PROJECT_ROOT)
+build_firmware(apply_fullclean)
 
 # ─────────────────────────────────────────────────────────────
 # 🛠️ PREPARACIÓN DE ARCHIVOS LOCALES

@@ -21,7 +21,7 @@ INFO_DIR="$EXPORT_DIR/INFO"
 FLASHER_ARGS="$BUILD_DIR/flasher_args.json"
 VERSION_FILE="$SCRIPT_DIR/VERSION.h"
 CONFIG_FILE="$SCRIPT_DIR/CONFIG.h"
-ESP_IDF_ENV_HELPER="$SCRIPT_DIR/scripts/esp_idf_env.py"
+ESP_IDF_ENV_HELPER="$SCRIPT_DIR/scripts/_esp_idf_env.py"
 
 # ── Cargar entorno ESP-IDF (según esp32path.txt y la shell) ───────────────
 ENV_EXPORTS_FILE="$(mktemp)"
