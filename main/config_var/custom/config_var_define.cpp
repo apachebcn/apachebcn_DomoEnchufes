@@ -65,8 +65,10 @@ void ConfigVar::loadMap()
 
 
 	addVar("General", 55, "CFG_INTERFACE_ENABLE", CONFIG_VALUE_TYPE_BOOLEAN, "1", 0, 1);
-    addVar("General", 60, "CFG_BEEP_ON_BOOT", CONFIG_VALUE_TYPE_BOOLEAN, "1", 0, 1);
-    addVar("General", 61, "CFG_BEEP_ON_BUTTON", CONFIG_VALUE_TYPE_BOOLEAN, "1", 0, 1);
+    // CFG_BEEP_ON_BUTTON mantiene el id 60 para no romper el valor ya guardado
+    // en NVS (cfg_60). CFG_BEEP_ON_BOOT es nueva y usa un id libre (62).
+    addVar("General", 60, "CFG_BEEP_ON_BUTTON", CONFIG_VALUE_TYPE_BOOLEAN, "1", 0, 1);
+    addVar("General", 62, "CFG_BEEP_ON_BOOT", CONFIG_VALUE_TYPE_BOOLEAN, "1", 0, 1);
 
 
 	/*
